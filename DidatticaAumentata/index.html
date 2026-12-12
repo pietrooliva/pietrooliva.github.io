@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="author" content="Prof. Pietro Oliva, Ph.D.">
+<meta name="description" content="Didattica Aumentata: ambiente interdisciplinare di apprendimento attraverso modelli tridimensionali interattivi e realtà aumentata.">
+
+<meta name="theme-color" content="#142b42">
+
+<title>Didattica Aumentata | Prof. Pietro Oliva</title>
+
+<style>
+
+:root {
+    --navy: #142b42;
+    --blue: #244e70;
+    --accent: #287c85;
+    --gold: #c9ab73;
+    --paper: #f5f4ef;
+    --white: #ffffff;
+    --ink: #203040;
+    --muted: #627181;
+    --border: #dce2e7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+a {
+    color: var(--blue);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: var(--navy);
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 18px 0;
+}
+
+.brand {
+    color: white;
+    font-weight: 650;
+    letter-spacing: .04em;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: #dce6ef;
+    font-size: .88rem;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    background:
+        radial-gradient(
+            ellipse at 90% 15%,
+            #315b70 0%,
+            transparent 55%
+        ),
+        linear-gradient(125deg, #102338, #183b52);
+    color: white;
+    padding: 85px 0 75px;
+    border-bottom: 4px solid var(--gold);
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .22em;
+    font-size: .75rem;
+    font-weight: 650;
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.1;
+    margin: 18px 0 8px;
+}
+
+.subtitle {
+    color: #c6d9e7;
+    font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+    font-weight: 300;
+    margin: 0 0 26px;
+}
+
+.hero-description {
+    max-width: 760px;
+    color: #e0e9ef;
+    font-size: 1.06rem;
+}
+
+.author {
+    margin-top: 24px;
+    font-size: .9rem;
+    color: #c5d6e1;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 24px;
+    background: white;
+    color: var(--navy);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 650;
+}
+
+.hero-button:hover {
+    background: #e6edf2;
+}
+
+/* STATISTICS */
+
+.statistics {
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 25px 0;
+}
+
+.stat {
+    text-align: center;
+    padding: 12px;
+    border-right: 1px solid var(--border);
+}
+
+.stat:last-child {
+    border-right: 0;
+}
+
+.stat strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    color: var(--navy);
+    font-weight: 400;
+}
+
+.stat span {
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+    scroll-margin-top: 25px;
+}
+
+.content-section {
+    padding: 55px 0;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    line-height: 1.25;
+    color: var(--navy);
+    margin: 0 0 16px;
+}
+
+.section-description {
+    max-width: 850px;
+    color: var(--muted);
+}
+
+/* SEARCH AND FILTERS */
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin: 28px 0 10px;
+}
+
+.field label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 650;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5df;
+    border-radius: 7px;
+    background: white;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+}
+
+.result-count {
+    color: var(--muted);
+    font-size: .85rem;
+    margin-bottom: 32px;
+}
+
+/* CATALOGUE */
+
+.category {
+    margin: 0 0 42px;
+}
+
+.category-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+}
+
+.category-heading h3 {
+    font-family: Georgia, serif;
+    font-size: 1.55rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin: 0;
+}
+
+.category-count {
+    font-size: .8rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.experience {
+    display: flex;
+    flex-direction: column;
+    min-height: 180px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--category-color, var(--accent));
+    border-radius: 8px;
+    background: white;
+    text-decoration: none;
+    color: var(--ink);
+    transition: box-shadow .18s, transform .18s;
+}
+
+.experience:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(20,43,66,.09);
+}
+
+.experience h4 {
+    margin: 0 0 8px;
+    font-size: 1.04rem;
+    line-height: 1.35;
+    color: var(--navy);
+}
+
+.experience p {
+    margin: 0 0 18px;
+    font-size: .88rem;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.launch {
+    margin-top: auto;
+    font-size: .8rem;
+    font-weight: 650;
+    color: var(--blue);
+}
+
+.category[data-category="physics"] {
+    --category-color: #317b99;
+}
+
+.category[data-category="astronomy"] {
+    --category-color: #665da1;
+}
+
+.category[data-category="mathematics"] {
+    --category-color: #33877b;
+}
+
+.category[data-category="heritage"] {
+    --category-color: #ac8050;
+}
+
+.category[data-category="biology"] {
+    --category-color: #548456;
+}
+
+.category[data-category="music"] {
+    --category-color: #a26379;
+}
+
+.category[data-category="other"] {
+    --category-color: #8795a1;
+}
+
+.empty {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* INSTRUCTIONS */
+
+.instructions {
+    background: white;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.instruction-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 30px;
+}
+
+.step-number {
+    font-family: Georgia, serif;
+    color: var(--accent);
+    font-size: 2rem;
+}
+
+.instruction-grid h3 {
+    margin: 5px 0 8px;
+    font-size: 1.05rem;
+}
+
+.instruction-grid p {
+    font-size: .92rem;
+    color: var(--muted);
+}
+
+.note {
+    margin-top: 25px;
+    padding: 18px 20px;
+    border-left: 3px solid var(--accent);
+    background: #f1f5f7;
+    font-size: .88rem;
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navy);
+    color: #d0dce5;
+    padding: 45px 0;
+    font-size: .85rem;
+}
+
+footer a {
+    color: #e3edf5;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 35px;
+}
+
+footer h3 {
+    color: white;
+    margin-top: 0;
+    font-weight: 500;
+}
+
+footer hr {
+    border: 0;
+    border-top: 1px solid #405469;
+    margin: 25px 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .instruction-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat:nth-child(2) {
+        border-right: 0;
+    }
+
+    .stat:nth-child(-n+2) {
+        border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar,
+    .cards,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience {
+        min-height: 150px;
+    }
+
+    .category-heading {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .experience {
+        transition: none;
+    }
+
+    .experience:hover {
+        transform: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav aria-label="Navigazione principale">
+    <div class="container nav-inner">
+        <a class="brand" href="#">DIDATTICA AUMENTATA</a>
+
+        <div class="nav-links">
+            <a href="#progetto">Il progetto</a>
+            <a href="#catalogo">Catalogo</a>
+            <a href="#istruzioni">Istruzioni</a>
+            <a href="https://github.com/pietrooliva/pietrooliva.github.io/tree/main/DidatticaAumentata">GitHub</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero" id="progetto">
+
+    <div class="container">
+
+        <div class="eyebrow">
+            Science · Technology · Education · Cultural Heritage
+        </div>
+
+        <h1>Didattica Aumentata</h1>
+
+        <p class="subtitle">
+            Augmented Learning
+        </p>
+
+        <p class="hero-description">
+            Un ambiente interdisciplinare di apprendimento
+            che integra la visualizzazione tridimensionale,
+            la realtà aumentata e la manipolazione interattiva
+            di modelli scientifici, strumenti storici,
+            opere d'arte e reperti del patrimonio culturale.
+        </p>
+
+        <p class="hero-description">
+            Dall'osservazione alla comprensione:
+            esplorare gli oggetti per interpretarne
+            la struttura, la geometria e il significato.
+        </p>
+
+        <p class="author">
+            Un progetto del Prof. Pietro Oliva, Ph.D.
+        </p>
+
+        <a class="hero-button" href="#catalogo">
+            Esplora il catalogo &darr;
+        </a>
+
+    </div>
+
+</header>
+
+<div class="statistics">
+
+    <div class="container stats-grid">
+
+        <div class="stat">
+            <strong>39</strong>
+            <span>Esperienze interattive</span>
+        </div>
+
+        <div class="stat">
+            <strong>7</strong>
+            <span>Aree tematiche</span>
+        </div>
+
+        <div class="stat">
+            <strong>3D / AR</strong>
+            <span>Tecnologie immersive</span>
+        </div>
+
+        <div class="stat">
+            <strong>Web</strong>
+            <span>Nessuna installazione</span>
+        </div>
+
+    </div>
+
+</div>
+
+<main>
+
+<section class="content-section" id="catalogo">
+
+<div class="container">
+
+<h2 class="section-title">Catalogo delle esperienze</h2>
+
+<p class="section-description">
+    Seleziona un'esperienza per accedere direttamente
+    al relativo ambiente tridimensionale.
+    I modelli possono essere esplorati mediante
+    computer, tablet e smartphone compatibili.
+</p>
+
+<div class="toolbar">
+
+    <div class="field">
+        <label for="search">Cerca nel catalogo</label>
+        <input
+            id="search"
+            type="search"
+            placeholder="Es. dipolo, astrolabio, geometria..."
+            autocomplete="off">
+    </div>
+
+    <div class="field">
+        <label for="filter">Area tematica</label>
+        <select id="filter">
+            <option value="all">Tutte le aree</option>
+            <option value="physics">Fisica e ingegneria</option>
+            <option value="astronomy">Astronomia e strumenti scientifici</option>
+            <option value="mathematics">Matematica e geometria</option>
+            <option value="heritage">Storia, arte e patrimonio culturale</option>
+            <option value="biology">Chimica, biologia e medicina</option>
+            <option value="music">Musica e acustica</option>
+            <option value="other">Altre esperienze</option>
+        </select>
+    </div>
+
+</div>
+
+<div id="resultCount" class="result-count" aria-live="polite">
+    39 esperienze disponibili
+</div>
+
+<noscript>
+    <p>Il catalogo rimane accessibile senza JavaScript.
+    La ricerca e i filtri richiedono JavaScript.</p>
+</noscript>
+
+<!-- FISICA E INGEGNERIA -->
+
+<section class="category" data-category="physics">
+
+<div class="category-heading">
+    <h3>Fisica e ingegneria</h3>
+    <span class="category-count">8 esperienze</span>
+</div>
+
+<div class="cards">
+
+<a class="experience" href="biotsavart.html">
+    <h4>Legge di Biot-Savart</h4>
+    <p>Campo magnetico generato dalle correnti elettriche.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="dipolo.html">
+    <h4>Dipolo elettrico</h4>
+    <p>Geometria e visualizzazione animata del campo elettrico.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="quadrupolo.html">
+    <h4>Quadrupolo elettrico</h4>
+    <p>Simmetria e configurazione spaziale del campo elettrico.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="solenoide.html">
+    <h4>Solenoide</h4>
+    <p>Elettromagnetismo e configurazioni di corrente.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="gravity.html">
+    <h4>Gravitazione</h4>
+    <p>Rappresentazione tridimensionale della gravitazione.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="carrucola.html">
+    <h4>Carrucole e paranchi</h4>
+    <p>Macchine semplici e vantaggio meccanico.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="PTV.html">
+    <h4>Superficie termodinamica P–V–T</h4>
+    <p>Pressione, volume e temperatura negli stati termodinamici dell'acqua.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="sovrapp.html">
+    <h4>Composizione vettoriale</h4>
+    <p>Somma di vettori e principio di sovrapposizione.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+</div>
+</section>
+
+<!-- ASTRONOMIA -->
+
+<section class="category" data-category="astronomy">
+
+<div class="category-heading">
+    <h3>Astronomia, cosmologia e strumenti scientifici</h3>
+    <span class="category-count">13 esperienze</span>
+</div>
+
+<div class="cards">
+
+<a class="experience" href="armillare.html">
+    <h4>Sfera armillare</h4>
+    <p>Strumento astronomico storico del 1771 e coordinate celesti.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="astrolabe.html">
+    <h4>Astrolabio planisferico</h4>
+    <p>Astronomia osservativa e proiezione stereografica.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="clock.html">
+    <h4>Orologio astronomico</h4>
+    <p>Misurazione del tempo e rappresentazione dei cicli astronomici.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="bleau_globe.html">
+    <h4>Globo celeste di Blaeu</h4>
+    <p>Cartografia celeste e rappresentazione del cielo nel 1603.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="davinciglobe.html">
+    <h4>Globo Da Vinci</h4>
+    <p>Storia della cartografia terrestre.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="localuniverse.html">
+    <h4>Universo locale</h4>
+    <p>Cosmografia e distribuzione tridimensionale delle strutture cosmiche.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="moon.html">
+    <h4>La Luna</h4>
+    <p>Esplorazione della superficie e della morfologia lunare.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="mysterium.html">
+    <h4>Mysterium Cosmographicum</h4>
+    <p>Il modello cosmologico di Keplero e i solidi regolari.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="quintante.html">
+    <h4>Quintante astronomico</h4>
+    <p>Strumentazione storica per la misurazione degli angoli.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="sferaceleste.html">
+    <h4>Sfera celeste</h4>
+    <p>Geometria della volta celeste e sistemi di riferimento astronomici.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="teodolite.html">
+    <h4>Teodolite astronomico</h4>
+    <p>Misurazioni angolari e strumenti scientifici storici.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="terra_luna.html">
+    <h4>Sistema Terra-Luna</h4>
+    <p>Geometria orbitale del sistema terrestre e lunare.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="inclinometer.html">
+    <h4>Inclinometro</h4>
+    <p>Geometria e misurazione dell'inclinazione.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+</div>
+</section>
+
+<!-- MATEMATICA -->
+
+<section class="category" data-category="mathematics">
+
+<div class="category-heading">
+    <h3>Matematica e geometria</h3>
+    <span class="category-count">4 esperienze</span>
+</div>
+
+<div class="cards">
+
+<a class="experience" href="circle.html">
+    <h4>Area del cerchio</h4>
+    <p>Una testimonianza storica del ragionamento geometrico.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="trapezio.html">
+    <h4>Area del trapezio</h4>
+    <p>Tavoletta matematica e storia della geometria.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="solidiplatonici.html">
+    <h4>Solidi platonici</h4>
+    <p>Poliedri regolari, simmetrie e geometria dello spazio.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="sella.html">
+    <h4>Superficie a sella</h4>
+    <p>Geometria delle superfici a curvatura negativa.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+</div>
+</section>
+
+<!-- STORIA E ARTE -->
+
+<section class="category" data-category="heritage">
+
+<div class="category-heading">
+    <h3>Storia, arte e patrimonio culturale</h3>
+    <span class="category-count">9 esperienze</span>
+</div>
+
+<div class="cards">
+
+<a class="experience" href="bosch.html">
+    <h4>Hieronymus Bosch</h4>
+    <p>Il Giardino delle delizie: esplorazione del trittico.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="brocca.html">
+    <h4>Brocca di Salomone e della regina di Saba</h4>
+    <p>Arti decorative e iconografia storica.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="caracalla.html">
+    <h4>Denario di Caracalla</h4>
+    <p>Numismatica romana e ritrattistica imperiale.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="coin.html">
+    <h4>Moneta imperiale etiope</h4>
+    <p>Storia e numismatica dell'Etiopia.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="coptic.html">
+    <h4>Icona copta etiope</h4>
+    <p>Iconografia religiosa e patrimonio culturale.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="cortona.html">
+    <h4>Pietro da Cortona</h4>
+    <p>Il Trionfo della Divina Provvidenza e lo spazio barocco.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="guillotine.html">
+    <h4>Ghigliottina</h4>
+    <p>Un oggetto storico per lo studio della Rivoluzione francese.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="traiano.html">
+    <h4>Busto dell'imperatore Traiano</h4>
+    <p>Scultura romana e rappresentazione del potere imperiale.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="vasogreco.html">
+    <h4>Vaso greco</h4>
+    <p>Ceramica antica: forma, struttura e decorazione.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+</div>
+</section>
+
+<!-- CHIMICA E BIOLOGIA -->
+
+<section class="category" data-category="biology">
+
+<div class="category-heading">
+    <h3>Chimica, biologia e medicina</h3>
+    <span class="category-count">2 esperienze</span>
+</div>
+
+<div class="cards">
+
+<a class="experience" href="penicillin.html">
+    <h4>Penicillina</h4>
+    <p>Alexander Fleming e la storia della scoperta degli antibiotici.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="skull.html">
+    <h4>Cranio umano</h4>
+    <p>Esplorazione tridimensionale dell'anatomia cranica.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+</div>
+</section>
+
+<!-- MUSICA -->
+
+<section class="category" data-category="music">
+
+<div class="category-heading">
+    <h3>Musica e acustica</h3>
+    <span class="category-count">1 esperienza</span>
+</div>
+
+<div class="cards">
+
+<a class="experience" href="cello.html">
+    <h4>Violoncello</h4>
+    <p>Struttura dello strumento musicale e introduzione all'acustica.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+</div>
+</section>
+
+<!-- ALTRE ESPERIENZE -->
+
+<section class="category" data-category="other">
+
+<div class="category-heading">
+    <h3>Altre esperienze</h3>
+    <span class="category-count">2 esperienze</span>
+</div>
+
+<div class="cards">
+
+<a class="experience" href="Ternano_11.html">
+    <h4>Tè e Tisane — N. 11</h4>
+    <p>Esperienza tridimensionale dedicata.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+<a class="experience" href="yale.html">
+    <h4>Yale — Modello 3D</h4>
+    <p>Esperienza aggiuntiva di visualizzazione interattiva.</p>
+    <span class="launch">Esplora il modello &rarr;</span>
+</a>
+
+</div>
+</section>
+
+<div class="empty" id="empty" hidden>
+    Nessuna esperienza corrisponde ai criteri di ricerca.
+</div>
+
+</div>
+</section>
+
+<!-- ISTRUZIONI -->
+
+<section class="content-section instructions" id="istruzioni">
+
+<div class="container">
+
+<h2 class="section-title">Come utilizzare il laboratorio</h2>
+
+<p class="section-description">
+    Le esperienze sono accessibili direttamente dal browser
+    e non richiedono l'installazione di applicazioni dedicate.
+</p>
+
+<div class="instruction-grid">
+
+    <div>
+        <div class="step-number">01</div>
+        <h3>Seleziona</h3>
+        <p>
+            Scegli un'esperienza dal catalogo.
+            Attendi il caricamento del modello tridimensionale
+            e delle eventuali risorse multimediali.
+        </p>
+    </div>
+
+    <div>
+        <div class="step-number">02</div>
+        <h3>Esplora</h3>
+        <p>
+            Ruota il modello trascinando il mouse o utilizzando
+            un dito sul touchscreen. Usa la rotella del mouse
+            o il gesto pinch per modificarne la scala.
+        </p>
+    </div>
+
+    <div>
+        <div class="step-number">03</div>
+        <h3>Interpreta</h3>
+        <p>
+            Osserva la geometria e la struttura dell'oggetto.
+            Attiva le animazioni e l'audio, quando disponibili,
+            e confronta quanto osservato con le conoscenze disciplinari.
+        </p>
+    </div>
+
+</div>
+
+<div class="note">
+    <strong>Compatibilità e permessi.</strong>
+    Le funzionalità di realtà aumentata possono richiedere
+    l'accesso alla fotocamera e ai sensori di movimento.
+    La disponibilità delle funzioni dipende dal dispositivo,
+    dal browser e dalle autorizzazioni concesse.
+    Alcuni modelli possono richiedere tempi di caricamento
+    significativi.
+</div>
+
+</div>
+</section>
+
+<!-- METODOLOGIA -->
+
+<section class="content-section">
+
+<div class="container">
+
+<h2 class="section-title">Dall'osservazione alla conoscenza</h2>
+
+<p>
+    Didattica Aumentata nasce dall'esigenza di affiancare
+    alla rappresentazione bidimensionale dei manuali
+    un'esperienza diretta della geometria tridimensionale
+    degli oggetti e dei modelli.
+</p>
+
+<p>
+    La manipolazione interattiva costituisce uno strumento
+    per formulare domande, riconoscere simmetrie, costruire
+    interpretazioni e confrontare le rappresentazioni
+    con le conoscenze teoriche e sperimentali.
+</p>
+
+<p>
+    Le esperienze sono concepite come supporto alla didattica
+    laboratoriale, alle lezioni frontali, all'apprendimento
+    autonomo e ai percorsi interdisciplinari STEAM.
+    Non sostituiscono le fonti scientifiche, le misure
+    sperimentali o l'analisi critica dei contenuti.
+</p>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+    <div>
+        <h3>Didattica Aumentata</h3>
+        <p>
+            Prof. Pietro Oliva, Ph.D.<br>
+            Progetto interdisciplinare di didattica digitale,
+            visualizzazione scientifica e realtà aumentata.
+        </p>
+        <p>
+            Le attribuzioni dei collaboratori e degli autori
+            dei modelli sono riportate nelle rispettive
+            risorse e nella documentazione del progetto.
+        </p>
+    </div>
+
+    <div>
+        <h3>Risorse</h3>
+
+        <p>
+            <a href="https://github.com/pietrooliva/pietrooliva.github.io/tree/main/DidatticaAumentata">
+                Repository GitHub
+            </a>
+        </p>
+
+        <p>
+            <a href="https://aframe.io/">A-Frame</a>
+            · <a href="https://ar-js-org.github.io/AR.js-Docs/">AR.js</a>
+            · <a href="https://www.khronos.org/gltf/">glTF</a>
+        </p>
+
+        <p>
+            <a href="../Molecular-Laboratory-3D/">
+                Molecular Laboratory 3D
+            </a>
+        </p>
+    </div>
+
+</div>
+
+<hr>
+
+<p>
+    I modelli tridimensionali e i contenuti multimediali
+    di terze parti restano soggetti alle rispettive licenze.
+</p>
+
+<p>
+    Didattica Aumentata · Pietro Oliva
+</p>
+
+</div>
+</footer>
+
+<script>
+
+"use strict";
+
+const search = document.getElementById("search");
+const filter = document.getElementById("filter");
+const resultCount = document.getElementById("resultCount");
+const empty = document.getElementById("empty");
+
+const categories = Array.from(
+    document.querySelectorAll(".category")
+);
+
+function normalize(text) {
+
+    return text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+
+}
+
+function updateCatalogue() {
+
+    const terms = normalize(search.value)
+        .split(/\s+/)
+        .filter(Boolean);
+
+    const selectedCategory = filter.value;
+
+    let totalVisible = 0;
+
+    categories.forEach(category => {
+
+        const categoryMatches =
+            selectedCategory === "all" ||
+            category.dataset.category === selectedCategory;
+
+        const categoryTitle = category.querySelector("h3").textContent;
+
+        let visibleInCategory = 0;
+
+        category.querySelectorAll(".experience").forEach(card => {
+
+            const searchableText = normalize(
+                card.textContent + " " +
+                categoryTitle + " " +
+                card.getAttribute("href")
+            );
+
+            const textMatches = terms.every(
+                term => searchableText.includes(term)
+            );
+
+            const visible = categoryMatches && textMatches;
+
+            card.hidden = !visible;
+
+            if (visible) {
+                visibleInCategory++;
+                totalVisible++;
+            }
+
+        });
+
+        category.hidden = visibleInCategory === 0;
+
+        category.querySelector(".category-count").textContent =
+            visibleInCategory +
+            (visibleInCategory === 1 ? " esperienza" : " esperienze");
+
+    });
+
+    resultCount.textContent =
+        totalVisible +
+        (totalVisible === 1
+            ? " esperienza disponibile"
+            : " esperienze disponibili");
+
+    empty.hidden = totalVisible !== 0;
+
+}
+
+search.addEventListener("input", updateCatalogue);
+filter.addEventListener("change", updateCatalogue);
+
+updateCatalogue();
+
+</script>
+
+</body>
+</html>
