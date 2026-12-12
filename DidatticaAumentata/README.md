@@ -419,9 +419,7 @@ The project is publicly accessible on GitHub. However, no project-specific
 Public access to source code is not equivalent to an open-source license.
 A software license for the original application code should be selected and
 published by the relevant rights holders before unrestricted reuse is offered.
-
-The title pages of `bosch.html`, `coin.html` and `coptic.html` credit L. Lembo
-and P. Oliva. Any licensing decision should respect the contributions and
+Credits due to  L. Lembo and P. Oliva. Any licensing decision should respect the contributions and
 rights of all authors.
 
 ### Three-dimensional models and media
