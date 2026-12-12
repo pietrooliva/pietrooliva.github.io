@@ -1,0 +1,4276 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Molecular Laboratory - Prof. P. Oliva</title>
+
+<script src="libs/3Dmol-min.js"></script>
+
+<style>
+
+:root {
+    --blue: #17365d;
+    --accent: #2874a6;
+    --bg: #edf2f7;
+    --border: #d3dce6;
+    --text: #243447;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    background: var(--blue);
+    color: white;
+    padding: 22px 28px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+}
+
+header p {
+    margin: 0;
+    opacity: .8;
+    font-size: 14px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+}
+
+button, select, input, .fileButton {
+    font: inherit;
+}
+
+button, select, .fileButton {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button, .fileButton {
+    background: var(--blue);
+    color: white;
+}
+
+button:hover:not(:disabled),
+.fileButton:hover {
+    background: var(--accent);
+}
+
+button:disabled, select:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+select {
+    background: white;
+    color: var(--text);
+}
+
+input[type=file] {
+    display: none;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: var(--blue);
+}
+
+main {
+    padding: 15px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 285px minmax(0, 1fr);
+    gap: 15px;
+}
+
+.sidebar, .panel, .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.sidebar {
+    max-height: 82vh;
+    overflow-y: auto;
+}
+
+details {
+    border-bottom: 1px solid var(--border);
+}
+
+summary {
+    padding: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    color: var(--blue);
+}
+
+.section {
+    padding: 0 15px 15px;
+}
+
+.control {
+    margin-bottom: 15px;
+}
+
+.control label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.control select {
+    width: 100%;
+}
+
+output {
+    float: right;
+    font-weight: bold;
+}
+
+.full {
+    width: 100%;
+    margin-bottom: 6px;
+}
+
+#viewer {
+    position: relative;
+    width: 100%;
+    height: 72vh;
+    min-height: 420px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+#dropzone {
+    background: white;
+    border: 2px dashed #91a6ba;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#dropzone.active {
+    background: #dbeafe;
+    border-color: #2563eb;
+}
+
+.info {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.card {
+    padding: 13px;
+}
+
+.card h3 {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0 0 8px;
+}
+
+.card p {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.panel {
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.panel h3 {
+    margin: 0 0 12px;
+    color: var(--blue);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+td, th {
+    padding: 9px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--bg);
+}
+
+.small {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #64748b;
+}
+
+#status {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+#status.error {
+    background: #fff1f2;
+    color: #9f1239;
+}
+
+.gradient {
+    height: 22px;
+    border-radius: 4px;
+    background: linear-gradient(
+        to right,
+        #ff0000,
+        #ffff00,
+        #00cc00,
+        #00ccff,
+        #0000ff
+    );
+}
+
+.gradientLabels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+#atomDetails {
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:850px) {
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        max-height: none;
+    }
+
+    #viewer {
+        height: 60vh;
+    }
+
+}
+
+
+/* Legenda e intestazione della struttura */
+.structureHeading { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 18px; padding:10px 14px; background:white; border:1px solid var(--border); border-radius:9px; margin-bottom:8px; overflow-wrap:anywhere; }
+#structureName { font-weight:bold; color:var(--blue); }
+#structureFormula { font-size:15px; color:var(--text); }
+.viewerWrap { position:relative; }
+#elementLegend { position:absolute; top:12px; right:12px; z-index:5; max-width: min(250px, 85%); background:rgba(255,255,255,.95); border:1px solid var(--border); border-radius:8px; box-shadow:0 2px 8px #0002; color:var(--text); }
+#elementLegend summary { padding:9px 12px; font-size:12px; }
+#legendRows { max-height:35vh; overflow:auto; padding:0 10px 8px; }
+.legendRow { display:flex; align-items:center; gap:7px; padding:4px 0; font-size:12px; }
+.legendSwatch { width:16px; height:16px; flex:none; border:1px solid #777; border-radius:50%; }
+.legendSymbol { min-width:23px; font-weight:bold; }
+.legendCount { margin-left:auto; color:#64748b; white-space:nowrap; }
+#legendNote { padding:0 10px 9px; font-size:11px; color:#64748b; }
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>Molecular Laboratory 3D</h1>
+
+<p>
+    Molecular visualization · Crystallography ·
+    Structural biology · Electrostatic potential
+</p>
+
+</header>
+
+<div class="toolbar">
+
+    <label class="fileButton" for="fileInput">
+        Apri struttura
+    </label>
+
+    <input type="file"
+           id="fileInput"
+           accept=".mol,.sdf,.pdb,.cif,.mmcif,.xyz,.mol2,.pqr">
+
+    <button id="center">Centra</button>
+
+    <button id="resetView">Vista iniziale</button>
+
+    <button id="zoomIn">Zoom +</button>
+
+    <button id="zoomOut">Zoom −</button>
+
+    <button id="spin">Autorotazione</button>
+
+    <button id="background">Sfondo</button>
+
+    <button id="fullscreen">Schermo intero</button>
+
+    <button id="savePNG">Salva PNG</button>
+
+</div>
+
+<main>
+
+<div id="dropzone">
+
+    Trascina qui una struttura molecolare,
+    proteica o cristallina.
+
+    <br>
+
+    <small>
+        MOL · SDF · PDB · CIF · mmCIF · XYZ · MOL2 · PQR
+    </small>
+
+</div>
+
+<div class="workspace">
+
+<aside class="sidebar">
+
+<!-- ============================================ -->
+<!-- RAPPRESENTAZIONI -->
+<!-- ============================================ -->
+
+<details open>
+
+<summary>Modello molecolare</summary>
+
+<div class="section">
+
+    <div class="control">
+
+        <label>Rappresentazione</label>
+
+        <select id="representation">
+
+            <option value="ballstick">
+                Ball & Stick
+            </option>
+
+            <option value="stick">
+                Stick
+            </option>
+
+            <option value="sphere">
+                Space Filling
+            </option>
+
+            <option value="line">
+                Wireframe
+            </option>
+
+            <option value="cross">
+                Cross
+            </option>
+
+            <option value="cartoon">
+                Cartoon
+            </option>
+
+            <option value="cartoonstick">
+                Cartoon + Stick
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="control">
+
+        <label>Colorazione</label>
+
+        <select id="colorScheme">
+
+            <option value="element">
+                Elementi chimici
+            </option>
+
+            <option value="chain">
+                Catene
+            </option>
+
+            <option value="residue">
+                Residui
+            </option>
+
+            <option value="secondary">
+                Struttura secondaria
+            </option>
+
+            <option value="spectrum">
+                Rainbow
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="control">
+
+        <label>
+            Scala atomica
+            <output id="atomScaleOut">0.30</output>
+        </label>
+
+        <input type="range"
+               id="atomScale"
+               min="0.10"
+               max="1.50"
+               step="0.05"
+               value="0.30">
+
+    </div>
+
+    <div class="control">
+
+        <label>
+            Raggio legami (Å)
+            <output id="bondScaleOut">0.12</output>
+        </label>
+
+        <input type="range"
+               id="bondScale"
+               min="0.03"
+               max="0.40"
+               step="0.01"
+               value="0.12">
+
+    </div>
+
+    <label class="small">
+
+        <input type="checkbox"
+               id="showH"
+               checked>
+
+        Mostra idrogeni
+
+    </label>
+
+    <br>
+
+    <label class="small">
+
+        <input type="checkbox"
+               id="showWater">
+
+        Mostra acqua cristallografica
+
+    </label>
+
+    <br><br>
+
+    <button class="full" id="labels">
+        Simboli atomici
+    </button>
+
+</div>
+
+</details>
+
+<!-- ============================================ -->
+<!-- PROTEINE -->
+<!-- ============================================ -->
+
+<details id="proteinPanel" hidden>
+
+<summary>Proteine e macromolecole</summary>
+
+<div class="section">
+
+    <div class="control">
+
+        <label>Seleziona catena</label>
+
+        <select id="chainSelect">
+
+            <option value="all">
+                Tutte le catene
+            </option>
+
+        </select>
+
+    </div>
+
+    <button class="full" id="proteinRainbow">
+        Rainbow Cartoon
+    </button>
+
+    <button class="full" id="proteinChains">
+        Cartoon per catene
+    </button>
+
+    <button class="full" id="proteinSecondary">
+        Struttura secondaria
+    </button>
+
+    <button class="full" id="proteinLigands">
+        Cartoon + ligandi
+    </button>
+
+    <p class="small">
+
+        La rappresentazione Cartoon dipende
+        dalla presenza di residui e coordinate
+        strutturali riconosciuti dal parser.
+
+    </p>
+
+</div>
+
+</details>
+
+<!-- ============================================ -->
+<!-- SUPERFICI -->
+<!-- ============================================ -->
+
+<details open>
+
+<summary>Superfici molecolari</summary>
+
+<div class="section">
+
+    <div class="control">
+
+        <label>Tipo di superficie</label>
+
+        <select id="surfaceType">
+
+            <option value="none">
+                Nessuna
+            </option>
+
+            <option value="VDW">
+                Van der Waals
+            </option>
+
+            <option value="SAS">
+                Solvent Accessible Surface
+            </option>
+
+            <option value="SES">
+                Solvent Excluded Surface
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="control">
+
+        <label>
+            Opacità
+            <output id="surfaceOpacityOut">0.45</output>
+        </label>
+
+        <input type="range"
+               id="surfaceOpacity"
+               min="0.10"
+               max="1"
+               step="0.05"
+               value="0.45">
+
+    </div>
+
+    <button class="full" id="applySurface">
+        Genera superficie
+    </button>
+
+    <button class="full" id="clearSurface">
+        Rimuovi superficie
+    </button>
+
+</div>
+
+</details>
+
+<!-- ============================================ -->
+<!-- MEP -->
+<!-- ============================================ -->
+
+<details open>
+
+<summary>Potenziale elettrostatico MEP</summary>
+
+<div class="section">
+
+    <p id="mepAvailability" class="small">
+
+        Nessuna struttura caricata.
+
+    </p>
+
+    <div class="control">
+
+        <label>Modalità MEP</label>
+
+        <select id="mepMode" disabled>
+
+            <option value="none">
+                Disabilitato
+            </option>
+
+            <option value="lucent">
+                MEP Surface Lucent
+            </option>
+
+            <option value="opaque">
+                MEP Surface Opaque
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="control">
+
+        <label>
+            Intervallo potenziale (V)
+            <output id="potentialOut">5.0</output>
+        </label>
+
+        <input type="range"
+               id="potentialRange"
+               min="0.5"
+               max="30"
+               step="0.5"
+               value="5"
+               disabled>
+
+    </div>
+
+    <div class="control">
+
+        <label>
+            Risoluzione griglia
+        </label>
+
+        <select id="gridQuality" disabled>
+
+            <option value="0.60">
+                Rapida — 0.60 Å
+            </option>
+
+            <option value="0.35" selected>
+                Normale — 0.35 Å
+            </option>
+
+            <option value="0.20">
+                Alta — 0.20 Å
+            </option>
+
+        </select>
+
+    </div>
+
+    <button class="full" id="applyMEP" disabled>
+
+        Calcola superficie MEP
+
+    </button>
+
+    <button class="full" id="chargeLabels" disabled>
+
+        Mostra cariche parziali
+
+    </button>
+
+    <p class="small">
+
+        Nessuna carica viene assegnata
+        automaticamente agli elementi.
+
+    </p>
+
+</div>
+
+</details>
+
+<!-- ============================================ -->
+<!-- CRISTALLOGRAFIA -->
+<!-- ============================================ -->
+
+<details id="crystalPanel" hidden>
+
+<summary>Reticolo cristallino</summary>
+
+<div class="section">
+
+    <div class="control">
+
+        <label>
+            Repliche lungo a
+            <output id="nxOut">1</output>
+        </label>
+
+        <input type="range"
+               id="nx"
+               min="1"
+               max="5"
+               value="1">
+
+    </div>
+
+    <div class="control">
+
+        <label>
+            Repliche lungo b
+            <output id="nyOut">1</output>
+        </label>
+
+        <input type="range"
+               id="ny"
+               min="1"
+               max="5"
+               value="1">
+
+    </div>
+
+    <div class="control">
+
+        <label>
+            Repliche lungo c
+            <output id="nzOut">1</output>
+        </label>
+
+        <input type="range"
+               id="nz"
+               min="1"
+               max="5"
+               value="1">
+
+    </div>
+
+    <label class="small">
+
+        <input type="checkbox"
+               id="showCell"
+               checked>
+
+        Mostra cella cristallografica
+
+    </label>
+
+    <br><br>
+
+    <button class="full" id="replicate">
+        Genera supercella
+    </button>
+
+</div>
+
+</details>
+
+<!-- ============================================ -->
+<!-- MISURAZIONI -->
+<!-- ============================================ -->
+
+<details open>
+
+<summary>Misurazioni geometriche</summary>
+
+<div class="section">
+
+    <div class="control">
+
+        <select id="measureMode">
+
+            <option value="inspect">
+                Ispeziona atomo
+            </option>
+
+            <option value="distance">
+                Distanza — 2 atomi
+            </option>
+
+            <option value="angle">
+                Angolo — 3 atomi
+            </option>
+
+            <option value="torsion">
+                Diedro — 4 atomi
+            </option>
+
+        </select>
+
+    </div>
+
+    <p id="measureHelp" class="small">
+
+        Fai clic su un atomo per
+        visualizzarne le proprietà.
+
+    </p>
+
+    <button class="full" id="clearMeasurements">
+
+        Cancella misurazioni
+
+    </button>
+
+    <button class="full" id="exportCSV">
+
+        Esporta misurazioni CSV
+
+    </button>
+
+</div>
+
+</details>
+
+</aside>
+
+<!-- ============================================ -->
+<!-- AREA TRIDIMENSIONALE -->
+<!-- ============================================ -->
+
+<section>
+
+    <div class="structureHeading" id="structureHeading" hidden>
+        <span id="structureName"></span>
+        <span id="structureFormula"></span>
+    </div>
+    <div class="viewerWrap">
+        <div id="viewer"></div>
+        <details id="elementLegend" open hidden>
+            <summary id="legendTitle">Elementi chimici</summary>
+            <div id="legendRows"></div>
+            <div id="legendNote"></div>
+        </details>
+    </div>
+
+    <div class="panel" id="mepLegend" hidden>
+
+        <h3>Potenziale elettrostatico molecolare</h3>
+
+        <div class="gradient"></div>
+
+        <div class="gradientLabels">
+
+            <span id="negativeLimit">−5 V</span>
+
+            <span>0 V</span>
+
+            <span id="positiveLimit">+5 V</span>
+
+        </div>
+
+        <p id="gridInfo" class="small"></p>
+
+        <p class="small">
+
+            Potenziale coulombiano ottenuto dalle
+            cariche parziali presenti nel file.
+
+            Superficie molecolare triangolata
+            con colorazione volumetrica.
+
+        </p>
+
+    </div>
+
+    <div class="info">
+
+        <div class="card">
+            <h3>File</h3>
+            <p id="filename">—</p>
+        </div>
+
+        <div class="card">
+            <h3>Formato</h3>
+            <p id="format">—</p>
+        </div>
+
+        <div class="card">
+            <h3>Atomi nel modello</h3>
+            <p id="atomCount">—</p>
+        </div>
+
+        <div class="card">
+            <h3>Composizione</h3>
+            <p id="formula">—</p>
+        </div>
+
+        <div class="card">
+            <h3>Legami nel modello</h3>
+            <p id="bondCount">—</p>
+        </div>
+
+        <div class="card">
+            <h3>Catene</h3>
+            <p id="chainCount">—</p>
+        </div>
+
+        <div class="card">
+            <h3>Cariche parziali</h3>
+            <p id="chargeSource">—</p>
+        </div>
+
+        <div class="card">
+            <h3>Carica totale</h3>
+            <p id="totalCharge">—</p>
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<!-- ============================================ -->
+<!-- INFORMAZIONI -->
+<!-- ============================================ -->
+
+<div class="panel" id="proteinInfo" hidden>
+
+    <h3>Informazioni sulla macromolecola</h3>
+
+    <table>
+
+        <tbody id="proteinTable"></tbody>
+
+    </table>
+
+</div>
+
+<div class="panel" id="crystalInfo" hidden>
+
+    <h3>Parametri cristallografici</h3>
+
+    <table>
+
+        <tbody id="crystalTable"></tbody>
+
+    </table>
+
+</div>
+
+<div class="panel">
+
+    <h3>Ispezione atomica</h3>
+
+    <div id="atomDetails">
+
+        Selezionare un atomo nel visualizzatore.
+
+    </div>
+
+</div>
+
+<div class="panel">
+
+    <h3>Registro delle misurazioni</h3>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>N.</th>
+                <th>Grandezza</th>
+                <th>Atomi</th>
+                <th>Valore</th>
+                <th>Unità</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="measurementTable"></tbody>
+
+    </table>
+
+</div>
+
+<div id="status">
+
+    In attesa di una struttura.
+
+</div>
+
+</main>
+
+<footer>
+
+    Molecular Laboratory 3D —
+    Laboratorio scientifico offline
+
+</footer>
+
+<script>
+
+"use strict";
+
+// ==================================================
+// UTILITÀ
+// ==================================================
+
+const $ = id => document.getElementById(id);
+
+function status(message, error = false) {
+
+    $("status").textContent = message;
+
+    $("status").classList.toggle("error", error);
+
+}
+
+function downloadFile(content, filename, mime) {
+
+    const blob = new Blob([content], {type:mime});
+
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+
+    a.download = filename;
+
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+}
+
+function basename(name) {
+
+    return name.replace(/\.[^.]+$/, "");
+
+}
+
+function tableRow(table, values) {
+
+    const tr = document.createElement("tr");
+
+    for (const value of values) {
+
+        const td = document.createElement("td");
+
+        td.textContent = value;
+
+        tr.appendChild(td);
+
+    }
+
+    table.appendChild(tr);
+
+}
+
+// ==================================================
+// CONTROLLO LIBRERIA
+// ==================================================
+
+if (typeof $3Dmol === "undefined") {
+
+    status(
+        "Libreria libs/3Dmol-min.js non trovata.",
+        true
+    );
+
+    throw new Error("3Dmol.js non disponibile");
+
+}
+
+// ==================================================
+// VISUALIZZATORE
+// ==================================================
+
+const viewer = $3Dmol.createViewer(
+
+    $("viewer"),
+
+    {
+        backgroundColor: "white",
+        antialias: true,
+        cartoonQuality: 12
+    }
+
+);
+
+const formats = {
+
+    mol: "sdf",
+    sdf: "sdf",
+    pdb: "pdb",
+    cif: "cif",
+    mmcif: "cif",
+    xyz: "xyz",
+    mol2: "mol2",
+    pqr: "pqr"
+
+};
+
+let model = null;
+let rawData = "";
+let fileName = "";
+let extension = "";
+let format = "";
+
+let isCrystal = false;
+let isProtein = false;
+
+let spinning = false;
+let dark = false;
+let atomLabels = false;
+let showChargeLabels = false;
+
+let charges = null;
+let chargeSource = null;
+
+let mepVolume = null;
+let mepGridDescription = "";
+
+let initialView = null;
+
+let selectedAtoms = [];
+let measurements = [];
+
+let measurementShapes = [];
+let measurementLabels = [];
+let ordinaryLabels = [];
+let selectionShapes = [];
+
+let surfaceRevision = 0;
+let loadingRevision = 0;
+
+let busy = false;
+
+// ==================================================
+// CARICAMENTO FILE
+// ==================================================
+
+async function loadFile(file) {
+
+    if (!file || busy) return;
+
+    const ext = file.name
+        .split(".")
+        .pop()
+        .toLowerCase();
+
+    if (!formats[ext]) {
+
+        status("Formato non supportato.", true);
+
+        return;
+
+    }
+
+    const revision = ++loadingRevision;
+
+    try {
+
+        const text = await file.text();
+
+        if (revision !== loadingRevision) return;
+
+        rawData = text;
+
+        extension = ext;
+
+        format = formats[ext];
+
+        fileName = file.name;
+
+        isCrystal =
+
+            format === "cif" &&
+
+            /_cell_length_a\b/i.test(rawData) &&
+
+            /_atom_site[._]fract_x\b/i.test(rawData);
+
+        $("nx").value = 1;
+        $("ny").value = 1;
+        $("nz").value = 1;
+
+        $("showCell").checked = true;
+
+        $("chainSelect").value = "all";
+
+        $("showH").checked = true;
+
+        $("showWater").checked = false;
+
+        $("surfaceType").value = "none";
+
+        $("mepMode").value = "none";
+
+        atomLabels = false;
+
+        showChargeLabels = false;
+
+        buildModel(true);
+
+    } catch (e) {
+
+        status("Errore: " + e.message, true);
+
+        console.error(e);
+
+    }
+
+}
+
+// ==================================================
+// COSTRUZIONE MODELLO
+// ==================================================
+
+function buildModel(resetStyle = false) {
+
+    if (!rawData || busy) return;
+
+    surfaceRevision++;
+
+    viewer.spin(false);
+
+    spinning = false;
+
+    $("spin").textContent = "Autorotazione";
+
+    viewer.removeAllSurfaces();
+
+    viewer.removeAllShapes();
+
+    viewer.removeAllLabels();
+
+    viewer.removeAllModels();
+
+    model = null;
+
+    ordinaryLabels = [];
+
+    measurementLabels = [];
+
+    measurementShapes = [];
+
+    selectionShapes = [];
+
+    selectedAtoms = [];
+
+    measurements = [];
+
+    charges = null;
+
+    chargeSource = null;
+
+    mepVolume = null;
+
+    mepGridDescription = "";
+
+    $("measurementTable").replaceChildren();
+
+    $("mepLegend").hidden = true;
+
+    $("mepMode").value = "none";
+
+    $("surfaceType").value = "none";
+
+    updateMEPAvailability();
+
+    try {
+
+        const options = {
+
+            keepH: true,
+
+            doAssembly: isCrystal,
+
+            duplicateAssemblyAtoms: isCrystal
+
+        };
+
+        // Primo record SDF, per mantenere
+        // una corrispondenza univoca con le cariche.
+
+        const source = format === "sdf"
+
+            ? rawData.split("$$$$")[0]
+
+            : rawData;
+
+        model = viewer.addModel(
+
+            source,
+
+            format,
+
+            options
+
+        );
+
+        let atoms = model.selectedAtoms({});
+
+        if (!atoms.length) {
+
+            throw new Error(
+                "Nessun atomo riconosciuto."
+            );
+
+        }
+
+        isProtein = atoms.some(a =>
+
+            a.resn &&
+
+            !a.hetflag &&
+
+            (
+                a.atom === "CA" ||
+                a.atom === "P"
+            )
+
+        );
+
+        if (isCrystal) {
+
+            const nx = Number($("nx").value);
+
+            const ny = Number($("ny").value);
+
+            const nz = Number($("nz").value);
+
+            if (
+                atoms.length * nx * ny * nz
+                > 50000
+            ) {
+
+                throw new Error(
+                    "Supercella troppo grande."
+                );
+
+            }
+
+            if (nx > 1 || ny > 1 || nz > 1) {
+
+                if (
+                    typeof viewer.replicateUnitCell
+                    !== "function"
+                ) {
+
+                    throw new Error(
+                        "Replicazione non supportata " +
+                        "dalla versione locale di 3Dmol.js."
+                    );
+
+                }
+
+                viewer.replicateUnitCell(
+
+                    nx, ny, nz, model
+
+                );
+
+            }
+
+        }
+
+        updateAvailableOptions();
+
+        if (resetStyle) {
+
+            $("representation").value =
+
+                isProtein ? "cartoon" :
+
+                isCrystal ? "sphere" :
+
+                "ballstick";
+
+            $("colorScheme").value =
+
+                isProtein ? "chain" : "element";
+
+            $("atomScale").value =
+
+                isCrystal ? 0.65 : 0.30;
+
+        }
+
+        $("proteinPanel").hidden = !isProtein;
+
+        $("proteinInfo").hidden = !isProtein;
+
+        $("crystalPanel").hidden = !isCrystal;
+
+        $("crystalInfo").hidden = !isCrystal;
+
+        populateChains();
+
+        if (!isCrystal) {
+
+            readPartialCharges();
+
+        }
+
+        if (isCrystal) {
+
+            readCrystalInfo();
+
+            updateUnitCell();
+
+        }
+
+        if (isProtein) {
+
+            readProteinInfo();
+
+        }
+
+        updateMEPAvailability();
+
+        updateSliderOutputs();
+
+        updateStyle();
+
+        updateInformation();
+
+        enableAtomClick();
+
+        viewer.zoomTo();
+
+        viewer.render();
+
+        initialView = viewer.getView();
+
+        status(
+
+            fileName + " caricato correttamente."
+
+        );
+
+    } catch (e) {
+
+        viewer.removeAllModels();
+
+        viewer.removeAllShapes();
+
+        viewer.removeAllLabels();
+
+        viewer.removeAllSurfaces();
+
+        model = null;
+        updateAvailableOptions();
+        refreshLegend();
+
+        charges = null;
+
+        updateMEPAvailability();
+
+        viewer.render();
+
+        status("Errore: " + e.message, true);
+
+        console.error(e);
+
+    }
+
+}
+
+// ==================================================
+// SELEZIONE ATOMICA
+// ==================================================
+
+function visibleSelection() {
+
+    const selection = {};
+
+    const excluded = [];
+
+    if (!$("showH").checked) {
+
+        excluded.push({elem:"H"});
+
+    }
+
+    if (!$("showWater").checked) {
+
+        excluded.push({
+
+            resn:["HOH","WAT","H2O","DOD"]
+
+        });
+
+    }
+
+    if (excluded.length === 1) {
+
+        selection.not = excluded[0];
+
+    } else if (excluded.length > 1) {
+
+        selection.not = {or:excluded};
+
+    }
+
+    if (
+        isProtein &&
+        $("chainSelect").value !== "all"
+    ) {
+
+        selection.chain =
+
+            $("chainSelect").value;
+
+    }
+
+    return selection;
+
+}
+
+function populateChains() {
+
+    const select = $("chainSelect");
+
+    const previous = select.value;
+
+    select.replaceChildren();
+
+    select.add(new Option(
+
+        "Tutte le catene", "all"
+
+    ));
+
+    if (!model) return;
+
+    const chains = [...new Set(
+
+        model.selectedAtoms({})
+
+            .map(a => a.chain)
+
+            .filter(Boolean)
+
+    )].sort();
+
+    for (const chain of chains) {
+
+        select.add(new Option(
+
+            "Catena " + chain,
+
+            chain
+
+        ));
+
+    }
+
+    select.value = chains.includes(previous)
+
+        ? previous : "all";
+
+}
+
+// ==================================================
+// COLORAZIONI
+// ==================================================
+
+function colorOptions(cartoon = false) {
+
+    switch ($("colorScheme").value) {
+
+        case "chain":
+
+            return {colorscheme:"chain"};
+
+        case "residue":
+
+            return {colorscheme:"amino"};
+
+        case "secondary":
+
+            return {colorscheme:"ssJmol"};
+
+        case "spectrum":
+
+            if (cartoon) {
+
+                return {color:"spectrum"};
+
+            }
+
+            return {colorscheme:"Jmol"};
+
+        default:
+
+            return {colorscheme:"Jmol"};
+
+    }
+
+}
+
+// ==================================================
+// STILI
+// ==================================================
+
+
+// Legenda dinamica: usa le stesse mappe cromatiche del renderer.
+const periodicElements = {"H": ["Idrogeno", 1], "He": ["Elio", 2], "Li": ["Litio", 3], "Be": ["Berillio", 4], "B": ["Boro", 5], "C": ["Carbonio", 6], "N": ["Azoto", 7], "O": ["Ossigeno", 8], "F": ["Fluoro", 9], "Ne": ["Neon", 10], "Na": ["Sodio", 11], "Mg": ["Magnesio", 12], "Al": ["Alluminio", 13], "Si": ["Silicio", 14], "P": ["Fosforo", 15], "S": ["Zolfo", 16], "Cl": ["Cloro", 17], "Ar": ["Argon", 18], "K": ["Potassio", 19], "Ca": ["Calcio", 20], "Sc": ["Scandio", 21], "Ti": ["Titanio", 22], "V": ["Vanadio", 23], "Cr": ["Cromo", 24], "Mn": ["Manganese", 25], "Fe": ["Ferro", 26], "Co": ["Cobalto", 27], "Ni": ["Nichel", 28], "Cu": ["Rame", 29], "Zn": ["Zinco", 30], "Ga": ["Gallio", 31], "Ge": ["Germanio", 32], "As": ["Arsenico", 33], "Se": ["Selenio", 34], "Br": ["Bromo", 35], "Kr": ["Kripton", 36], "Rb": ["Rubidio", 37], "Sr": ["Stronzio", 38], "Y": ["Ittrio", 39], "Zr": ["Zirconio", 40], "Nb": ["Niobio", 41], "Mo": ["Molibdeno", 42], "Tc": ["Tecnezio", 43], "Ru": ["Rutenio", 44], "Rh": ["Rodio", 45], "Pd": ["Palladio", 46], "Ag": ["Argento", 47], "Cd": ["Cadmio", 48], "In": ["Indio", 49], "Sn": ["Stagno", 50], "Sb": ["Antimonio", 51], "Te": ["Tellurio", 52], "I": ["Iodio", 53], "Xe": ["Xeno", 54], "Cs": ["Cesio", 55], "Ba": ["Bario", 56], "La": ["Lantanio", 57], "Ce": ["Cerio", 58], "Pr": ["Praseodimio", 59], "Nd": ["Neodimio", 60], "Pm": ["Promezio", 61], "Sm": ["Samario", 62], "Eu": ["Europio", 63], "Gd": ["Gadolinio", 64], "Tb": ["Terbio", 65], "Dy": ["Disprosio", 66], "Ho": ["Olmio", 67], "Er": ["Erbio", 68], "Tm": ["Tulio", 69], "Yb": ["Itterbio", 70], "Lu": ["Lutezio", 71], "Hf": ["Afnio", 72], "Ta": ["Tantalio", 73], "W": ["Tungsteno", 74], "Re": ["Renio", 75], "Os": ["Osmio", 76], "Ir": ["Iridio", 77], "Pt": ["Platino", 78], "Au": ["Oro", 79], "Hg": ["Mercurio", 80], "Tl": ["Tallio", 81], "Pb": ["Piombo", 82], "Bi": ["Bismuto", 83], "Po": ["Polonio", 84], "At": ["Astato", 85], "Rn": ["Radon", 86], "Fr": ["Francio", 87], "Ra": ["Radio", 88], "Ac": ["Attinio", 89], "Th": ["Torio", 90], "Pa": ["Protoattinio", 91], "U": ["Uranio", 92], "Np": ["Nettunio", 93], "Pu": ["Plutonio", 94], "Am": ["Americio", 95], "Cm": ["Curio", 96], "Bk": ["Berkelio", 97], "Cf": ["Californio", 98], "Es": ["Einsteinio", 99], "Fm": ["Fermio", 100], "Md": ["Mendelevio", 101], "No": ["Nobelio", 102], "Lr": ["Laurenzio", 103], "Rf": ["Rutherfordio", 104], "Db": ["Dubnio", 105], "Sg": ["Seaborgio", 106], "Bh": ["Bohrio", 107], "Hs": ["Hassio", 108], "Mt": ["Meitnerio", 109], "Ds": ["Darmstadtio", 110], "Rg": ["Roentgenio", 111], "Cn": ["Copernicio", 112], "Nh": ["Nihonio", 113], "Fl": ["Flerovio", 114], "Mc": ["Moscovio", 115], "Lv": ["Livermorio", 116], "Ts": ["Tennesso", 117], "Og": ["Oganesson", 118]};
+function refreshLegend() {
+    const panel = $("elementLegend"), rows = $("legendRows");
+    rows.replaceChildren();
+    panel.hidden = !model;
+    $("structureHeading").hidden = !model;
+    if (!model) return;
+    const atoms = model.selectedAtoms(visibleSelection());
+    const scheme = $("colorScheme").value;
+    const cartoon = isProtein && ["cartoon","cartoonstick"].includes($("representation").value);
+    const palette = $3Dmol.builtinColorSchemes || {};
+    const spec = {element:["Elementi chimici","elem","Jmol"],chain:["Catene","chain","chain"],residue:["Residui","resn","amino"],secondary:["Struttura secondaria","ss","ssJmol"],spectrum:["Elementi chimici","elem","Jmol"]}[scheme];
+    if (scheme === "spectrum" && cartoon) {
+        $("legendTitle").textContent = "Rainbow Cartoon";
+        $("legendNote").textContent = "Gradiente lungo la sequenza; non identifica gli elementi chimici.";
+        return;
+    }
+    $("legendTitle").textContent = spec[0];
+    const map = palette[spec[2]]?.map || (spec[2] === "Jmol" ? $3Dmol.elementColors?.Jmol : null);
+    const counts = new Map();
+    for (const a of atoms) {
+        const key = String(a[spec[1]] || "?");
+        counts.set(key,(counts.get(key)||0)+1);
+    }
+    for (const [key,count] of [...counts].sort((a,b)=>a[0].localeCompare(b[0]))) {
+        const row = document.createElement("div"); row.className="legendRow";
+        const swatch = document.createElement("span"); swatch.className="legendSwatch";
+        const color = map?.[key];
+        if (typeof color === "number") swatch.style.backgroundColor = "#"+color.toString(16).padStart(6,"0");
+        else if (typeof color === "string") swatch.style.backgroundColor=color;
+        else swatch.hidden=true;
+        const symbol=document.createElement("span"); symbol.className="legendSymbol"; symbol.textContent=key;
+        const description=document.createElement("span");
+        const info=spec[1]==="elem" ? periodicElements[key] : null;
+        description.textContent=info ? info[0]+" (Z="+info[1]+")" : spec[1]==="ss" ? ({h:"Elica",s:"Foglietto",c:"Coil"}[key]||"") : "";
+        const quantity=document.createElement("span"); quantity.className="legendCount"; quantity.textContent="×"+count;
+        row.append(swatch,symbol,description,quantity); rows.append(row);
+    }
+    $("legendNote").textContent=(spec[2]==="Jmol"?"Convenzione Jmol. ":"")+"Conteggi degli atomi selezionati dai filtri."+(map?"":" Mappa cromatica non esposta dalla libreria.");
+}
+
+// Limita i menu alle rappresentazioni e colorazioni applicabili.
+function updateAvailableOptions() {
+    const atoms = model ? model.selectedAtoms({}) : [];
+    const biological = !!model && isProtein && !isCrystal;
+    const representation = $("representation");
+    const coloring = $("colorScheme");
+    const cartoonOptions = ["cartoon", "cartoonstick"];
+    for (const option of representation.options) {
+        const allowed = !cartoonOptions.includes(option.value) || biological;
+        option.disabled = !allowed;
+        option.hidden = !allowed;
+    }
+    if (representation.selectedOptions[0]?.disabled || !representation.value) {
+        representation.value = isCrystal ? "sphere" : "ballstick";
+    }
+    const allowedColors = {
+        element: true,
+        chain: biological && atoms.some(a => !!a.chain),
+        residue: biological && atoms.some(a => !!a.resn),
+        secondary: biological && atoms.some(a => ["h", "s", "c"].includes(a.ss)),
+        spectrum: biological && cartoonOptions.includes(representation.value)
+    };
+    for (const option of coloring.options) {
+        option.disabled = !allowedColors[option.value];
+        option.hidden = option.disabled;
+    }
+    if (coloring.selectedOptions[0]?.disabled || !coloring.value) {
+        coloring.value = "element";
+    }
+    $("proteinRainbow").disabled = !biological;
+    $("proteinChains").disabled = !allowedColors.chain;
+    $("proteinSecondary").disabled = !allowedColors.secondary;
+    $("proteinLigands").disabled = !biological;
+}
+
+function updateStyle() {
+
+    updateAvailableOptions();
+    if (!model) return;
+
+    const type = $("representation").value;
+
+    const r = Number($("atomScale").value);
+
+    const rb = Number($("bondScale").value);
+
+    const color = colorOptions(false);
+
+    const cartoonColor = colorOptions(true);
+
+    const selection = visibleSelection();
+
+    let style;
+
+    switch (type) {
+
+        case "ballstick":
+
+            style = {
+
+                sphere:{scale:r,...color},
+
+                stick:{radius:rb,...color}
+
+            };
+
+            break;
+
+        case "stick":
+
+            style = {
+
+                stick:{radius:rb,...color}
+
+            };
+
+            break;
+
+        case "sphere":
+
+            style = {
+
+                sphere:{scale:r,...color}
+
+            };
+
+            break;
+
+        case "line":
+
+            style = {
+
+                line:{...color}
+
+            };
+
+            break;
+
+        case "cross":
+
+            style = {
+
+                cross:{radius:r,...color}
+
+            };
+
+            break;
+
+        case "cartoon":
+
+            style = isProtein
+
+                ? {cartoon:{...cartoonColor}}
+
+                : {
+
+                    stick:{radius:rb,...color},
+
+                    sphere:{scale:r,...color}
+
+                  };
+
+            break;
+
+        case "cartoonstick":
+
+            style = isProtein
+
+                ? {
+
+                    cartoon:{...cartoonColor},
+
+                    stick:{radius:rb,...color}
+
+                  }
+
+                : {
+
+                    stick:{radius:rb,...color}
+
+                  };
+
+            break;
+
+    }
+
+    viewer.setStyle({}, {});
+
+    viewer.setStyle(selection, style);
+
+    updateLabels();
+
+    refreshLegend();
+
+    enableAtomClick();
+
+    viewer.render();
+
+}
+
+// ==================================================
+// PROTEINE
+// ==================================================
+
+function proteinStyle(color) {
+
+    if (!model || !isProtein) return;
+
+    $("representation").value = "cartoon";
+
+    updateAvailableOptions();
+
+    $("colorScheme").value = color;
+
+    updateStyle();
+
+}
+
+$("proteinRainbow").onclick = () =>
+
+    proteinStyle("spectrum");
+
+$("proteinChains").onclick = () =>
+
+    proteinStyle("chain");
+
+$("proteinSecondary").onclick = () =>
+
+    proteinStyle("secondary");
+
+$("proteinLigands").onclick = () => {
+
+    if (!model || !isProtein) return;
+
+    proteinStyle("chain");
+
+    viewer.addStyle(
+
+        {
+
+            ...visibleSelection(),
+
+            hetflag:true
+
+        },
+
+        {
+
+            stick:{radius:0.18},
+
+            sphere:{scale:0.25}
+
+        }
+
+    );
+
+    viewer.render();
+
+};
+
+// ==================================================
+// SUPERFICI MOLECOLARI
+// ==================================================
+
+function clearSurfaces() {
+
+    surfaceRevision++;
+
+    viewer.removeAllSurfaces();
+
+    $("surfaceType").value = "none";
+
+    $("mepMode").value = "none";
+
+    $("mepLegend").hidden = true;
+
+    viewer.render();
+
+}
+
+async function generateSurface() {
+
+    if (!model || busy) return;
+
+    const type = $("surfaceType").value;
+
+    if (type === "none") {
+
+        clearSurfaces();
+
+        return;
+
+    }
+
+    const revision = ++surfaceRevision;
+
+    busy = true;
+
+    viewer.removeAllSurfaces();
+
+    $("mepMode").value = "none";
+
+    $("mepLegend").hidden = true;
+
+    status("Generazione superficie molecolare...");
+
+    try {
+
+        await viewer.addSurface(
+
+            $3Dmol.SurfaceType[type],
+
+            {
+
+                opacity:Number(
+                    $("surfaceOpacity").value
+                ),
+
+                colorscheme:"Jmol"
+
+            },
+
+            visibleSelection()
+
+        );
+
+        if (revision !== surfaceRevision) {
+
+            viewer.removeAllSurfaces();
+
+            return;
+
+        }
+
+        viewer.render();
+
+        status("Superficie " + type + " generata.");
+
+    } catch (e) {
+
+        status(
+
+            "Errore superficie: " + e.message,
+
+            true
+
+        );
+
+    } finally {
+
+        busy = false;
+
+    }
+
+}
+
+// ==================================================
+// CARICHE PARZIALI
+// ==================================================
+
+function readPartialCharges() {
+
+    charges = null;
+
+    chargeSource = null;
+
+    if (!model) return;
+
+    const atoms = model.selectedAtoms({});
+
+    if (
+        extension === "mol" ||
+        extension === "sdf"
+    ) {
+
+        readSDFCharges(atoms);
+
+    }
+
+    if (extension === "mol2") {
+
+        readMOL2Charges(atoms);
+
+    }
+
+    if (extension === "pqr") {
+
+        readPQRCharges(atoms);
+
+    }
+
+}
+
+function coordinatesMatch(atom, x, y, z) {
+
+    return (
+
+        Number.isFinite(x) &&
+
+        Number.isFinite(y) &&
+
+        Number.isFinite(z) &&
+
+        Math.abs(atom.x-x) < 0.001 &&
+
+        Math.abs(atom.y-y) < 0.001 &&
+
+        Math.abs(atom.z-z) < 0.001
+
+    );
+
+}
+
+// ==================================================
+// PUBCHEM MMFF94
+// ==================================================
+
+function readSDFCharges(atoms) {
+
+    const lines = rawData
+
+        .split("$$$$")[0]
+
+        .split(/\r?\n/);
+
+    if (!lines[3]?.includes("V2000")) return;
+
+    const n = Number(
+
+        lines[3].substring(0,3).trim()
+
+    );
+
+    if (n !== atoms.length) return;
+
+    for (let i=0; i<n; i++) {
+
+        const row = lines[i+4];
+
+        if (!row) return;
+
+        const x = Number(row.slice(0,10));
+
+        const y = Number(row.slice(10,20));
+
+        const z = Number(row.slice(20,30));
+
+        const elem = row.slice(31,34).trim();
+
+        if (
+
+            !coordinatesMatch(atoms[i],x,y,z) ||
+
+            elem.toUpperCase() !==
+
+                atoms[i].elem.toUpperCase()
+
+        ) return;
+
+    }
+
+    const index = lines.findIndex(line =>
+
+        /^>\s*<PUBCHEM_MMFF94_PARTIAL_CHARGES>/i
+
+            .test(line.trim())
+
+    );
+
+    if (index < 0) return;
+
+    const entries = [];
+
+    for (let i=index+1; i<lines.length; i++) {
+
+        const line = lines[i].trim();
+
+        if (!line) break;
+
+        entries.push(line);
+
+    }
+
+    const count = Number(entries[0]);
+
+    // Si richiede una carica esplicita per
+    // ogni atomo: nessuna imputazione automatica.
+
+    if (
+
+        count !== n ||
+
+        entries.length !== n+1
+
+    ) return;
+
+    const q = new Array(n).fill(null);
+
+    for (let i=1; i<entries.length; i++) {
+
+        const parts = entries[i].split(/\s+/);
+
+        if (parts.length !== 2) return;
+
+        const j = Number(parts[0])-1;
+
+        const value = Number(parts[1]);
+
+        if (
+
+            !Number.isInteger(j) ||
+
+            j<0 || j>=n ||
+
+            !Number.isFinite(value) ||
+
+            q[j] !== null
+
+        ) return;
+
+        q[j] = value;
+
+    }
+
+    if (q.some(v => v===null)) return;
+
+    charges = q;
+
+    chargeSource = "PubChem MMFF94";
+
+}
+
+// ==================================================
+// MOL2
+// ==================================================
+
+function readMOL2Charges(atoms) {
+
+    const lines = rawData.split(/\r?\n/);
+
+    const start = lines.findIndex(line =>
+
+        line.trim() === "@<TRIPOS>MOLECULE"
+
+    );
+
+    if (start < 0) return;
+
+    const method = (
+
+        lines[start+4] || ""
+
+    ).trim().toUpperCase();
+
+    const accepted = [
+
+        "GASTEIGER",
+
+        "MMFF94_CHARGES",
+
+        "MULLIKEN_CHARGES",
+
+        "AM1BCC",
+
+        "AM1-BCC",
+
+        "RESP",
+
+        "GAST_HUCK"
+
+    ];
+
+    if (!accepted.includes(method)) return;
+
+    const begin = lines.findIndex(line =>
+
+        line.trim() === "@<TRIPOS>ATOM"
+
+    );
+
+    if (begin < 0) return;
+
+    const q = [];
+
+    for (let i=begin+1; i<lines.length; i++) {
+
+        const row = lines[i].trim();
+
+        if (row.startsWith("@<TRIPOS>")) break;
+
+        if (!row) continue;
+
+        const p = row.split(/\s+/);
+
+        if (p.length<9) return;
+
+        const atom = atoms[q.length];
+
+        if (!atom) return;
+
+        if (!coordinatesMatch(
+
+            atom,
+
+            Number(p[2]),
+
+            Number(p[3]),
+
+            Number(p[4])
+
+        )) return;
+
+        const charge = Number(p[8]);
+
+        if (!Number.isFinite(charge)) return;
+
+        q.push(charge);
+
+    }
+
+    if (q.length !== atoms.length) return;
+
+    charges = q;
+
+    chargeSource = method;
+
+}
+
+// ==================================================
+// PQR
+// ==================================================
+
+function readPQRCharges(atoms) {
+
+    const rows = rawData
+
+        .split(/\r?\n/)
+
+        .filter(line =>
+
+            /^(ATOM|HETATM)\s/.test(line)
+
+        );
+
+    if (rows.length !== atoms.length) return;
+
+    const q = [];
+
+    for (let i=0; i<rows.length; i++) {
+
+        const p = rows[i].trim().split(/\s+/);
+
+        const n = p.length;
+
+        if (n < 10) return;
+
+        const x = Number(p[n-5]);
+
+        const y = Number(p[n-4]);
+
+        const z = Number(p[n-3]);
+
+        const charge = Number(p[n-2]);
+
+        const radius = Number(p[n-1]);
+
+        if (
+
+            !coordinatesMatch(atoms[i],x,y,z) ||
+
+            !Number.isFinite(charge) ||
+
+            !Number.isFinite(radius) ||
+
+            radius <= 0
+
+        ) return;
+
+        q.push(charge);
+
+    }
+
+    charges = q;
+
+    chargeSource = "Cariche importate PQR";
+
+}
+
+// ==================================================
+// DISPONIBILITÀ MEP
+// ==================================================
+
+function updateMEPAvailability() {
+
+    const available =
+
+        Array.isArray(charges) &&
+
+        charges.length > 0 &&
+
+        !isCrystal;
+
+    [
+
+        "mepMode",
+
+        "potentialRange",
+
+        "gridQuality",
+
+        "applyMEP",
+
+        "chargeLabels"
+
+    ].forEach(id => {
+
+        $(id).disabled = !available;
+
+    });
+
+    $("mepAvailability").textContent =
+
+        available
+
+        ? "MEP disponibile — " + chargeSource
+
+        : "MEP non disponibile: cariche parziali " +
+
+          "complete non riconosciute nel file.";
+
+}
+
+// ==================================================
+// CALCOLO VOLUMETRICO DEL MEP
+// ==================================================
+
+async function calculateMEPVolume() {
+
+    if (!model || !charges) {
+
+        throw new Error(
+
+            "Cariche parziali non disponibili."
+
+        );
+
+    }
+
+    const atoms = model.selectedAtoms({});
+
+    const min = [
+
+        Infinity,Infinity,Infinity
+
+    ];
+
+    const max = [
+
+        -Infinity,-Infinity,-Infinity
+
+    ];
+
+    for (const atom of atoms) {
+
+        const p = [atom.x,atom.y,atom.z];
+
+        for (let k=0; k<3; k++) {
+
+            min[k] = Math.min(min[k],p[k]);
+
+            max[k] = Math.max(max[k],p[k]);
+
+        }
+
+    }
+
+    // Margine per includere la superficie.
+
+    for (let k=0; k<3; k++) {
+
+        min[k] -= 4.0;
+
+        max[k] += 4.0;
+
+    }
+
+    const span = max.map(
+
+        (v,k) => v-min[k]
+
+    );
+
+    let step = Number($("gridQuality").value);
+
+    let size = span.map(
+
+        v => Math.ceil(v/step)+1
+
+    );
+
+    // Limiti adattivi per evitare allocazioni
+    // e tempi di calcolo eccessivi.
+
+    const maxOperations = 60000000;
+
+    const maxPoints = 1000000;
+
+    while (
+
+        size[0]*size[1]*size[2] >
+
+            maxPoints ||
+
+        size[0]*size[1]*size[2]*atoms.length >
+
+            maxOperations
+
+    ) {
+
+        step *= 1.10;
+
+        size = span.map(
+
+            v => Math.ceil(v/step)+1
+
+        );
+
+    }
+
+    const [nx,ny,nz] = size;
+
+    const total = nx*ny*nz;
+
+    const data = new Float32Array(total);
+
+    // Coordinate in angstrom,
+    // cariche in unità di e, potenziale in volt.
+
+    const K = 14.399645478;
+
+    let index = 0;
+
+    for (let i=0; i<nx; i++) {
+
+        const x = min[0]+i*step;
+
+        for (let j=0; j<ny; j++) {
+
+            const y = min[1]+j*step;
+
+            for (let k=0; k<nz; k++) {
+
+                const z = min[2]+k*step;
+
+                let V = 0;
+
+                for (let n=0; n<atoms.length; n++) {
+
+                    const a = atoms[n];
+
+                    const dx = x-a.x;
+
+                    const dy = y-a.y;
+
+                    const dz = z-a.z;
+
+                    // Regolarizzazione locale
+                    // della singolarità coulombiana.
+
+                    const r = Math.max(
+
+                        0.15,
+
+                        Math.sqrt(
+
+                            dx*dx+dy*dy+dz*dz
+
+                        )
+
+                    );
+
+                    V += charges[n]/r;
+
+                }
+
+                data[index++] = K*V;
+
+            }
+
+        }
+
+        // Calcolo suddiviso in blocchi,
+        // per mantenere reattiva la pagina.
+
+        if (i%2 === 0) {
+
+            status(
+
+                "Calcolo MEP: " +
+
+                Math.round(100*(i+1)/nx) +
+
+                "%"
+
+            );
+
+            await new Promise(
+
+                resolve => setTimeout(resolve,0)
+
+            );
+
+        }
+
+    }
+
+    // Costruzione del volume Gaussian Cube.
+    // Coordinate in bohr; valori scalari in volt.
+
+    const A_TO_BOHR = 1/0.529177210903;
+
+    const origin = min.map(
+
+        v => v*A_TO_BOHR
+
+    );
+
+    const h = step*A_TO_BOHR;
+
+    const cube = [
+
+        "Molecular electrostatic potential",
+
+        "Coordinates in bohr; potential in volts",
+
+        `0 ${origin.join(" ")}`,
+
+        `${nx} ${h} 0 0`,
+
+        `${ny} 0 ${h} 0`,
+
+        `${nz} 0 0 ${h}`
+
+    ];
+
+    let row = [];
+
+    for (let i=0; i<data.length; i++) {
+
+        row.push(data[i].toExponential(6));
+
+        if (row.length===6) {
+
+            cube.push(row.join(" "));
+
+            row = [];
+
+        }
+
+    }
+
+    if (row.length) {
+
+        cube.push(row.join(" "));
+
+    }
+
+    mepGridDescription =
+
+        `Griglia ${nx} × ${ny} × ${nz}: ` +
+
+        total.toLocaleString("it-IT") +
+
+        " punti. Passo effettivo: " +
+
+        step.toFixed(3) + " Å.";
+
+    return new $3Dmol.VolumeData(
+
+        cube.join("\n"),
+
+        "cube"
+
+    );
+
+}
+
+// ==================================================
+// MEP: SUPERFICIE CONTINUA
+// ==================================================
+
+async function generateMEP() {
+
+    if (!model || !charges || busy) return;
+
+    const mode = $("mepMode").value;
+
+    if (mode === "none") {
+
+        clearSurfaces();
+
+        return;
+
+    }
+
+    busy = true;
+
+    const revision = ++surfaceRevision;
+
+    viewer.removeAllSurfaces();
+
+    $("surfaceType").value = "none";
+
+    $("mepLegend").hidden = true;
+
+    try {
+
+        if (!mepVolume) {
+
+            mepVolume = await calculateMEPVolume();
+
+        }
+
+        if (revision !== surfaceRevision) return;
+
+        const limit = Number(
+
+            $("potentialRange").value
+
+        );
+
+        const opacity = mode === "opaque"
+
+            ? 1
+
+            : Number($("surfaceOpacity").value);
+
+        // Gradiente continuo:
+        // rosso negativo, verde circa zero,
+        // blu positivo.
+
+        const gradient = new $3Dmol.Gradient.ROYGB(
+
+            -limit,
+
+            limit
+
+        );
+
+        status(
+
+            "Generazione della mesh MEP..."
+
+        );
+
+        await viewer.addSurface(
+
+            $3Dmol.SurfaceType.VDW,
+
+            {
+
+                opacity:opacity,
+
+                voldata:mepVolume,
+
+                volscheme:gradient
+
+            },
+
+            visibleSelection()
+
+        );
+
+        if (revision !== surfaceRevision) {
+
+            viewer.removeAllSurfaces();
+
+            return;
+
+        }
+
+        $("negativeLimit").textContent =
+
+            "−" + limit.toFixed(1) + " V";
+
+        $("positiveLimit").textContent =
+
+            "+" + limit.toFixed(1) + " V";
+
+        $("gridInfo").textContent =
+
+            mepGridDescription;
+
+        $("mepLegend").hidden = false;
+
+        viewer.render();
+
+        status(
+
+            "Superficie MEP generata. " +
+
+            mepGridDescription
+
+        );
+
+    } catch (e) {
+
+        viewer.removeAllSurfaces();
+
+        $("mepLegend").hidden = true;
+
+        status("Errore MEP: "+e.message,true);
+
+        console.error(e);
+
+    } finally {
+
+        busy = false;
+
+    }
+
+}
+
+// ==================================================
+// CRISTALLOGRAFIA
+// ==================================================
+
+function updateUnitCell() {
+
+    if (!model || !isCrystal) return;
+
+    if (
+        typeof viewer.removeUnitCell
+        === "function"
+    ) {
+
+        viewer.removeUnitCell(model);
+
+    }
+
+    if (
+
+        $("showCell").checked &&
+
+        typeof viewer.addUnitCell === "function"
+
+    ) {
+
+        viewer.addUnitCell(model,{
+
+            box:{
+
+                color:dark ? "white" : "black"
+
+            }
+
+        });
+
+    }
+
+    viewer.render();
+
+}
+
+function cifValue(key) {
+
+    const lines = rawData.split(/\r?\n/);
+
+    for (let i=0; i<lines.length; i++) {
+
+        const match = lines[i].trim().match(
+
+            /^(\S+)(?:\s+(.*))?$/
+
+        );
+
+        if (!match) continue;
+
+        if (
+
+            match[1].toLowerCase() !==
+
+            key.toLowerCase()
+
+        ) continue;
+
+        let value = match[2] || "";
+
+        if (!value && lines[i+1]) {
+
+            value = lines[i+1].trim();
+
+        }
+
+        value = value.trim()
+
+            .replace(/^['"]|['"]$/g,"");
+
+        if (value==="?" || value===".") return null;
+
+        return value;
+
+    }
+
+    return null;
+
+}
+
+function readCrystalInfo() {
+
+    const table = $("crystalTable");
+
+    table.replaceChildren();
+
+    const fields = [
+
+        ["Formula chimica",
+
+         "_chemical_formula_sum",""],
+
+        ["Gruppo spaziale",
+
+         "_space_group_name_H-M_alt",""],
+
+        ["Gruppo spaziale (alternativo)",
+
+         "_symmetry_space_group_name_H-M",""],
+
+        ["Numero internazionale",
+
+         "_space_group_IT_number",""],
+
+        ["Sistema cristallino",
+
+         "_symmetry_cell_setting",""],
+
+        ["a","_cell_length_a","Å"],
+
+        ["b","_cell_length_b","Å"],
+
+        ["c","_cell_length_c","Å"],
+
+        ["α","_cell_angle_alpha","°"],
+
+        ["β","_cell_angle_beta","°"],
+
+        ["γ","_cell_angle_gamma","°"],
+
+        ["Volume cella","_cell_volume","Å³"],
+
+        ["Unità di formula Z",
+
+         "_cell_formula_units_Z",""],
+
+        ["Densità misurata",
+
+         "_exptl_crystal_density_meas","g/cm³"],
+
+        ["Codice COD","_cod_database_code",""]
+
+    ];
+
+    for (const [label,key,unit] of fields) {
+
+        const value = cifValue(key);
+
+        if (value) {
+
+            tableRow(table,[
+
+                label,
+
+                (value+" "+unit).trim()
+
+            ]);
+
+        }
+
+    }
+
+    const number = key => {
+
+        const value = cifValue(key);
+
+        return value
+
+            ? Number(value.replace(/\([^)]*\)/g,""))
+
+            : NaN;
+
+    };
+
+    const a = number("_cell_length_a");
+
+    const b = number("_cell_length_b");
+
+    const c = number("_cell_length_c");
+
+    const alpha =
+
+        number("_cell_angle_alpha")*Math.PI/180;
+
+    const beta =
+
+        number("_cell_angle_beta")*Math.PI/180;
+
+    const gamma =
+
+        number("_cell_angle_gamma")*Math.PI/180;
+
+    const ca = Math.cos(alpha);
+
+    const cb = Math.cos(beta);
+
+    const cg = Math.cos(gamma);
+
+    const volume = a*b*c*Math.sqrt(
+
+        1+2*ca*cb*cg-ca*ca-cb*cb-cg*cg
+
+    );
+
+    if (Number.isFinite(volume) && volume>0) {
+
+        const n =
+
+            Number($("nx").value)*
+
+            Number($("ny").value)*
+
+            Number($("nz").value);
+
+        tableRow(table,[
+
+            "Volume calcolato della cella",
+
+            volume.toFixed(4)+" Å³"
+
+        ]);
+
+        tableRow(table,[
+
+            "Volume geometrico della supercella",
+
+            (n*volume).toFixed(4)+" Å³"
+
+        ]);
+
+    }
+
+}
+
+// ==================================================
+// INFORMAZIONI PROTEICHE
+// ==================================================
+
+function readProteinInfo() {
+
+    const table = $("proteinTable");
+
+    table.replaceChildren();
+
+    const lines = rawData.split(/\r?\n/);
+
+    const title = lines
+
+        .filter(line => line.startsWith("TITLE "))
+
+        .map(line => line.slice(10).trim())
+
+        .join(" ");
+
+    const method = lines
+
+        .filter(line => line.startsWith("EXPDTA"))
+
+        .map(line => line.slice(10).trim())
+
+        .join(" ");
+
+    const header = lines.find(line =>
+
+        line.startsWith("HEADER")
+
+    );
+
+    const resolution = rawData.match(
+
+        /REMARK\s+2\s+RESOLUTION\.\s+([\d.]+)\s+ANGSTROMS/i
+
+    );
+
+    if (header) {
+
+        tableRow(table,[
+
+            "Identificativo PDB",
+
+            header.slice(62,66).trim() || "—"
+
+        ]);
+
+    }
+
+    if (title) {
+
+        tableRow(table,["Titolo",title]);
+
+    }
+
+    if (method) {
+
+        tableRow(table,["Metodo",method]);
+
+    }
+
+    if (resolution) {
+
+        tableRow(table,[
+
+            "Risoluzione",
+
+            resolution[1]+" Å"
+
+        ]);
+
+    }
+
+    const residues = new Set();
+
+    for (const a of model.selectedAtoms({})) {
+
+        if (!a.resn || a.hetflag) continue;
+
+        residues.add(
+
+            `${a.chain}:${a.resi}:${a.icode||""}`
+
+        );
+
+    }
+
+    tableRow(table,[
+
+        "Residui polimerici riconosciuti",
+
+        residues.size
+
+    ]);
+
+}
+
+// ==================================================
+// INFORMAZIONI GENERALI
+// ==================================================
+
+function updateInformation() {
+
+    if (!model) return;
+
+    const atoms = model.selectedAtoms({});
+
+    const elements = {};
+
+    const bonds = new Set();
+
+    const chains = new Set();
+
+    atoms.forEach((a,i) => {
+
+        const elem = a.elem || "?";
+
+        elements[elem] = (elements[elem]||0)+1;
+
+        if (a.chain) chains.add(a.chain);
+
+        const index = a.index ?? i;
+
+        for (const j of a.bonds || []) {
+
+            bonds.add(
+
+                `${Math.min(index,j)}-` +
+
+                `${Math.max(index,j)}`
+
+            );
+
+        }
+
+    });
+
+    let order = Object.keys(elements).sort();
+
+    if (elements.C) {
+
+        order = ["C"];
+
+        if (elements.H) order.push("H");
+
+        order.push(
+
+            ...Object.keys(elements)
+
+                .filter(e=>e!=="C"&&e!=="H")
+
+                .sort()
+
+        );
+
+    }
+
+    const subscripts = "₀₁₂₃₄₅₆₇₈₉";
+
+    const formula = order.map(e =>
+
+        e + (
+
+            elements[e]>1
+
+            ? String(elements[e]).replace(
+
+                /\d/g,d=>subscripts[Number(d)]
+
+              )
+
+            : ""
+
+        )
+
+    ).join("");
+
+    $("filename").textContent = fileName;
+
+    $("format").textContent =
+
+        extension.toUpperCase();
+
+    $("atomCount").textContent = atoms.length;
+
+    $("formula").textContent = formula;
+    $("structureName").textContent = fileName;
+    $("structureFormula").textContent = formula;
+    refreshLegend();
+
+    $("bondCount").textContent = bonds.size;
+
+    $("chainCount").textContent = chains.size || "—";
+
+    $("chargeSource").textContent =
+
+        chargeSource || "Non disponibili";
+
+    $("totalCharge").textContent = charges
+
+        ? charges.reduce(
+
+            (sum,q)=>sum+q,0
+
+          ).toFixed(4)+" e"
+
+        : "—";
+
+}
+
+// ==================================================
+// ETICHETTE
+// ==================================================
+
+function removeOrdinaryLabels() {
+
+    for (const label of ordinaryLabels) {
+
+        viewer.removeLabel(label);
+
+    }
+
+    ordinaryLabels = [];
+
+}
+
+function updateLabels() {
+
+    removeOrdinaryLabels();
+
+    if (!model) return;
+
+    if (!atomLabels && !showChargeLabels) return;
+
+    const atoms = model.selectedAtoms(
+
+        visibleSelection()
+
+    );
+
+    if (atoms.length>500) {
+
+        status(
+
+            "Etichette limitate a 500 atomi.",
+
+            true
+
+        );
+
+        return;
+
+    }
+
+    const allAtoms = model.selectedAtoms({});
+
+    const chargeMap = new Map();
+
+    if (charges) {
+
+        allAtoms.forEach((a,i)=>{
+
+            chargeMap.set(a.index,charges[i]);
+
+        });
+
+    }
+
+    for (const a of atoms) {
+
+        let text = atomLabels ? a.elem : "";
+
+        const q = chargeMap.get(a.index);
+
+        if (
+
+            showChargeLabels &&
+
+            Number.isFinite(q)
+
+        ) {
+
+            text += " "+
+
+                (q>=0?"+":"")+
+
+                q.toFixed(3)+" e";
+
+        }
+
+        if (!text.trim()) continue;
+
+        ordinaryLabels.push(
+
+            viewer.addLabel(text,{
+
+                position:a,
+
+                fontSize:12,
+
+                fontColor:"white",
+
+                backgroundColor:"black",
+
+                backgroundOpacity:0.75,
+
+                inFront:true
+
+            })
+
+        );
+
+    }
+
+}
+
+// ==================================================
+// GEOMETRIA VETTORIALE
+// ==================================================
+
+function sub(a,b) {
+
+    return [
+
+        a.x-b.x,
+
+        a.y-b.y,
+
+        a.z-b.z
+
+    ];
+
+}
+
+function dot(a,b) {
+
+    return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+
+}
+
+function cross(a,b) {
+
+    return [
+
+        a[1]*b[2]-a[2]*b[1],
+
+        a[2]*b[0]-a[0]*b[2],
+
+        a[0]*b[1]-a[1]*b[0]
+
+    ];
+
+}
+
+function norm(a) {
+
+    return Math.sqrt(dot(a,a));
+
+}
+
+function scale(a,s) {
+
+    return a.map(x=>x*s);
+
+}
+
+function distance(a,b) {
+
+    return norm(sub(a,b));
+
+}
+
+function angle(a,b,c) {
+
+    const u = sub(a,b);
+
+    const v = sub(c,b);
+
+    const denominator = norm(u)*norm(v);
+
+    if (denominator<1e-12) return NaN;
+
+    const cos = Math.max(
+
+        -1,
+
+        Math.min(1,dot(u,v)/denominator)
+
+    );
+
+    return Math.acos(cos)*180/Math.PI;
+
+}
+
+function torsion(a,b,c,d) {
+
+    const b0 = sub(a,b);
+
+    const b1 = sub(c,b);
+
+    const b2 = sub(d,c);
+
+    const length = norm(b1);
+
+    if (length<1e-12) return NaN;
+
+    const u = scale(b1,1/length);
+
+    const p = scale(u,dot(b0,u));
+
+    const q = scale(u,dot(b2,u));
+
+    const v = b0.map((x,i)=>x-p[i]);
+
+    const w = b2.map((x,i)=>x-q[i]);
+
+    if (
+
+        norm(v)<1e-12 ||
+
+        norm(w)<1e-12
+
+    ) return NaN;
+
+    return Math.atan2(
+
+        dot(cross(u,v),w),
+
+        dot(v,w)
+
+    )*180/Math.PI;
+
+}
+
+// ==================================================
+// IDENTIFICAZIONE ATOMI
+// ==================================================
+
+function atomName(a) {
+
+    const id = a.serial ?? a.index;
+
+    if (a.resn) {
+
+        return (
+
+            (a.chain||"") + ":" +
+
+            a.resn +
+
+            (a.resi??"") + ":" +
+
+            (a.atom||a.elem) +
+
+            "["+id+"]"
+
+        );
+
+    }
+
+    return a.elem+"["+id+"]";
+
+}
+
+function inspectAtom(a) {
+
+    let q = null;
+
+    if (charges && model) {
+
+        const atoms = model.selectedAtoms({});
+
+        const index = atoms.findIndex(
+
+            x=>x.index===a.index
+
+        );
+
+        if (index>=0) q = charges[index];
+
+    }
+
+    $("atomDetails").textContent = [
+
+        "Atomo: "+atomName(a),
+
+        "Elemento: "+a.elem,
+
+        "x = "+a.x.toFixed(4)+" Å",
+
+        "y = "+a.y.toFixed(4)+" Å",
+
+        "z = "+a.z.toFixed(4)+" Å",
+
+        "Residuo: "+(a.resn||"—"),
+
+        "Catena: "+(a.chain||"—"),
+
+        "Carica parziale: "+(
+
+            Number.isFinite(q)
+
+            ? q.toFixed(5)+" e"
+
+            : "Non disponibile"
+
+        )
+
+    ].join("\n");
+
+}
+
+// ==================================================
+// MISURAZIONI INTERATTIVE
+// ==================================================
+
+function enableAtomClick() {
+
+    if (!model) return;
+
+    viewer.setClickable({},false);
+
+    viewer.setClickable(
+
+        visibleSelection(),
+
+        true,
+
+        function(atom) {
+
+            if (atom) handleAtomClick(atom);
+
+        }
+
+    );
+
+}
+
+function clearSelection() {
+
+    for (const shape of selectionShapes) {
+
+        viewer.removeShape(shape);
+
+    }
+
+    selectionShapes = [];
+
+    selectedAtoms = [];
+
+}
+
+function handleAtomClick(atom) {
+
+    inspectAtom(atom);
+
+    const mode = $("measureMode").value;
+
+    if (mode==="inspect") return;
+
+    if (selectedAtoms.some(
+
+        a=>a.index===atom.index
+
+    )) return;
+
+    selectedAtoms.push(atom);
+
+    selectionShapes.push(
+
+        viewer.addSphere({
+
+            center:atom,
+
+            radius:0.40,
+
+            color:"#00ccff",
+
+            opacity:0.65
+
+        })
+
+    );
+
+    const required = {
+
+        distance:2,
+
+        angle:3,
+
+        torsion:4
+
+    }[mode];
+
+    $("measureHelp").textContent =
+
+        `Atomi selezionati: ` +
+
+        `${selectedAtoms.length}/${required}`;
+
+    if (selectedAtoms.length===required) {
+
+        finishMeasurement(mode);
+
+    }
+
+    viewer.render();
+
+}
+
+function finishMeasurement(mode) {
+
+    const a = selectedAtoms.slice();
+
+    let value;
+
+    let name;
+
+    let unit;
+
+    if (mode==="distance") {
+
+        value = distance(a[0],a[1]);
+
+        name = "Distanza";
+
+        unit = "Å";
+
+    } else if (mode==="angle") {
+
+        value = angle(a[0],a[1],a[2]);
+
+        name = "Angolo";
+
+        unit = "°";
+
+    } else {
+
+        value = torsion(a[0],a[1],a[2],a[3]);
+
+        name = "Diedro";
+
+        unit = "°";
+
+    }
+
+    if (!Number.isFinite(value)) {
+
+        clearSelection();
+
+        status(
+
+            "Geometria degenere: misura indefinita.",
+
+            true
+
+        );
+
+        return;
+
+    }
+
+    const record = {
+
+        number:measurements.length+1,
+
+        type:name,
+
+        atoms:a.map(atomName).join(" — "),
+
+        value:value,
+
+        unit:unit
+
+    };
+
+    measurements.push(record);
+
+    tableRow($("measurementTable"),[
+
+        record.number,
+
+        record.type,
+
+        record.atoms,
+
+        record.value.toFixed(4),
+
+        record.unit
+
+    ]);
+
+    for (let i=0; i<a.length-1; i++) {
+
+        measurementShapes.push(
+
+            viewer.addLine({
+
+                start:a[i],
+
+                end:a[i+1],
+
+                dashed:true,
+
+                color:dark?"white":"black"
+
+            })
+
+        );
+
+    }
+
+    const center = {
+
+        x:a.reduce((s,p)=>s+p.x,0)/a.length,
+
+        y:a.reduce((s,p)=>s+p.y,0)/a.length,
+
+        z:a.reduce((s,p)=>s+p.z,0)/a.length
+
+    };
+
+    measurementLabels.push(
+
+        viewer.addLabel(
+
+            value.toFixed(3)+" "+unit,
+
+            {
+
+                position:center,
+
+                fontSize:14,
+
+                fontColor:"white",
+
+                backgroundColor:"#17365d",
+
+                inFront:true
+
+            }
+
+        )
+
+    );
+
+    clearSelection();
+
+    $("measureHelp").textContent =
+
+        "Misura registrata. Seleziona altri atomi.";
+
+    status(
+
+        name+": "+value.toFixed(4)+" "+unit
+
+    );
+
+}
+
+function clearMeasurements() {
+
+    clearSelection();
+
+    for (const shape of measurementShapes) {
+
+        viewer.removeShape(shape);
+
+    }
+
+    for (const label of measurementLabels) {
+
+        viewer.removeLabel(label);
+
+    }
+
+    measurementShapes = [];
+
+    measurementLabels = [];
+
+    measurements = [];
+
+    $("measurementTable").replaceChildren();
+
+    viewer.render();
+
+}
+
+function exportMeasurements() {
+
+    const escape = value =>
+
+        '"'+String(value).replace(/"/g,'""')+'"';
+
+    const rows = [
+
+        [
+
+            "File",
+
+            "Numero",
+
+            "Grandezza",
+
+            "Atomi",
+
+            "Valore",
+
+            "Unita"
+
+        ].join(";")
+
+    ];
+
+    for (const m of measurements) {
+
+        rows.push([
+
+            fileName,
+
+            m.number,
+
+            m.type,
+
+            m.atoms,
+
+            m.value.toFixed(6),
+
+            m.unit
+
+        ].map(escape).join(";"));
+
+    }
+
+    downloadFile(
+
+        "\uFEFF"+rows.join("\n"),
+
+        basename(fileName||"struttura")+
+
+            "_misurazioni.csv",
+
+        "text/csv;charset=utf-8"
+
+    );
+
+}
+
+// ==================================================
+// CONTROLLI SLIDER
+// ==================================================
+
+function updateSliderOutputs() {
+
+    $("atomScaleOut").textContent =
+
+        Number($("atomScale").value).toFixed(2);
+
+    $("bondScaleOut").textContent =
+
+        Number($("bondScale").value).toFixed(2);
+
+    $("surfaceOpacityOut").textContent =
+
+        Number($("surfaceOpacity").value).toFixed(2);
+
+    $("potentialOut").textContent =
+
+        Number($("potentialRange").value).toFixed(1);
+
+    ["nx","ny","nz"].forEach(id=>{
+
+        $(id+"Out").textContent = $(id).value;
+
+    });
+
+}
+
+[
+
+    "atomScale",
+
+    "bondScale",
+
+    "surfaceOpacity",
+
+    "potentialRange",
+
+    "nx","ny","nz"
+
+].forEach(id=>{
+
+    $(id).addEventListener(
+
+        "input",
+
+        updateSliderOutputs
+
+    );
+
+});
+
+["atomScale","bondScale"].forEach(id=>{
+
+    $(id).addEventListener("input",updateStyle);
+
+});
+
+[
+
+    "representation",
+
+    "colorScheme",
+
+    "showH",
+
+    "showWater",
+
+    "chainSelect"
+
+].forEach(id=>{
+
+    $(id).addEventListener("change",()=>{
+
+        if (busy) return;
+
+        clearSurfaces();
+
+        clearSelection();
+
+        updateStyle();
+
+    });
+
+});
+
+$("gridQuality").onchange = ()=>{
+
+    if (busy) return;
+
+    mepVolume = null;
+
+    clearSurfaces();
+
+};
+
+// ==================================================
+// PULSANTI SUPERFICI E MEP
+// ==================================================
+
+$("applySurface").onclick = generateSurface;
+
+$("clearSurface").onclick = clearSurfaces;
+
+$("applyMEP").onclick = generateMEP;
+
+$("chargeLabels").onclick = ()=>{
+
+    if (!charges) return;
+
+    showChargeLabels = !showChargeLabels;
+
+    $("chargeLabels").textContent =
+
+        showChargeLabels
+
+        ? "Nascondi cariche parziali"
+
+        : "Mostra cariche parziali";
+
+    updateLabels();
+
+    viewer.render();
+
+};
+
+$("labels").onclick = ()=>{
+
+    atomLabels = !atomLabels;
+
+    $("labels").textContent =
+
+        atomLabels
+
+        ? "Nascondi simboli"
+
+        : "Simboli atomici";
+
+    updateLabels();
+
+    viewer.render();
+
+};
+
+// ==================================================
+// CONTROLLI CRISTALLOGRAFICI
+// ==================================================
+
+$("replicate").onclick = ()=>buildModel(false);
+
+$("showCell").onchange = updateUnitCell;
+
+// ==================================================
+// CONTROLLI MISURAZIONI
+// ==================================================
+
+$("measureMode").onchange = ()=>{
+
+    clearSelection();
+
+    const messages = {
+
+        inspect:"Seleziona un atomo.",
+
+        distance:"Seleziona due atomi.",
+
+        angle:"Seleziona tre atomi in ordine.",
+
+        torsion:"Seleziona quattro atomi in ordine."
+
+    };
+
+    $("measureHelp").textContent =
+
+        messages[$("measureMode").value];
+
+    viewer.render();
+
+};
+
+$("clearMeasurements").onclick = clearMeasurements;
+
+$("exportCSV").onclick = exportMeasurements;
+
+// ==================================================
+// FILE INPUT E DRAG & DROP
+// ==================================================
+
+$("fileInput").onchange = function() {
+
+    loadFile(this.files[0]);
+
+    this.value = "";
+
+};
+
+$("dropzone").onclick = ()=>{
+
+    $("fileInput").click();
+
+};
+
+$("dropzone").ondragover = e=>{
+
+    e.preventDefault();
+
+    $("dropzone").classList.add("active");
+
+};
+
+$("dropzone").ondragleave = ()=>{
+
+    $("dropzone").classList.remove("active");
+
+};
+
+$("dropzone").ondrop = e=>{
+
+    e.preventDefault();
+
+    $("dropzone").classList.remove("active");
+
+    loadFile(e.dataTransfer.files[0]);
+
+};
+
+// ==================================================
+// NAVIGAZIONE 3D
+// ==================================================
+
+$("center").onclick = ()=>{
+
+    if (!model) return;
+
+    viewer.zoomTo(visibleSelection());
+
+    viewer.render();
+
+};
+
+$("resetView").onclick = ()=>{
+
+    if (!initialView) return;
+
+    viewer.setView(initialView);
+
+    viewer.render();
+
+};
+
+$("zoomIn").onclick = ()=>{
+
+    viewer.zoom(1.2);
+
+    viewer.render();
+
+};
+
+$("zoomOut").onclick = ()=>{
+
+    viewer.zoom(1/1.2);
+
+    viewer.render();
+
+};
+
+$("spin").onclick = ()=>{
+
+    if (!model) return;
+
+    spinning = !spinning;
+
+    viewer.spin(
+
+        spinning ? "y" : false,
+
+        0.7
+
+    );
+
+    $("spin").textContent =
+
+        spinning
+
+        ? "Ferma rotazione"
+
+        : "Autorotazione";
+
+};
+
+$("background").onclick = ()=>{
+
+    dark = !dark;
+
+    viewer.setBackgroundColor(
+
+        dark ? "#18212f" : "white"
+
+    );
+
+    if (isCrystal) updateUnitCell();
+
+    viewer.render();
+
+};
+
+$("fullscreen").onclick = async ()=>{
+
+    try {
+
+        if (document.fullscreenElement) {
+
+            await document.exitFullscreen();
+
+        } else {
+
+            await $("viewer").requestFullscreen();
+
+        }
+
+    } catch(e) {
+
+        status(
+
+            "Schermo intero non disponibile.",
+
+            true
+
+        );
+
+    }
+
+};
+
+$("savePNG").onclick = ()=>{
+
+    if (!model) return;
+
+    viewer.render();
+
+    const a = document.createElement("a");
+
+    a.href = viewer.pngURI();
+
+    a.download =
+
+        basename(fileName)+"_3D.png";
+
+    a.click();
+
+};
+
+window.addEventListener("resize",()=>{
+
+    viewer.resize();
+
+    viewer.render();
+
+});
+
+document.addEventListener(
+
+    "fullscreenchange",
+
+    ()=>{
+
+        viewer.resize();
+
+        viewer.render();
+
+    }
+
+);
+
+if (typeof ResizeObserver !== "undefined") {
+
+    new ResizeObserver(()=>{
+
+        viewer.resize();
+
+        viewer.render();
+
+    }).observe($("viewer"));
+
+}
+
+updateSliderOutputs();
+
+updateMEPAvailability();
+
+updateAvailableOptions();
+
+viewer.render();
+
+</script>
+
+</body>
+</html>
