@@ -1,6 +1,16 @@
 # Strumenti di valutazione STEM
 
-**Autore: Prof. Pietro Oliva**
+**Autore: Prof. Pietro Oliva, Ph.D.**
+
+![Version](https://img.shields.io/badge/version-8.3-blue)
+![Platform](https://img.shields.io/badge/platform-Web-green)
+![Offline](https://img.shields.io/badge/offline-supported-success)
+![Education](https://img.shields.io/badge/education-STEM-orange)
+![Language](https://img.shields.io/badge/interface-Italian-lightgrey)
+![Data](https://img.shields.io/badge/data-JSON-yellow)
+![Privacy](https://img.shields.io/badge/storage-Local-brightgreen)
+
+---
 
 Applicazioni didattiche per la valutazione delle verifiche scritte
 e l'analisi statistica dell'apprendimento.
