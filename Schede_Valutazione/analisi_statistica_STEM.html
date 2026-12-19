@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analisi statistica STEM</title>
+<style>
+:root{--ink:#193449;--muted:#607487;--accent:#006d77;--line:#dce6ed;--bg:#edf3f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
+header{background:#12344a;color:white;padding:25px max(20px,calc((100vw - 1200px)/2))}
+header h1{margin:0;font-size:27px}
+main{max-width:1240px;margin:auto;padding:20px}
+section{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 16px}
+h2{font-size:20px;margin:0 0 14px} h3{margin:20px 0 10px}
+p{line-height:1.55}.muted,small{color:var(--muted)}
+label{display:inline-grid;gap:6px;margin:6px 12px 8px 0;font-size:14px}
+input,select,button{font:inherit;border:1px solid #b4c5d1;border-radius:6px;padding:8px;color:var(--ink)}
+button{cursor:pointer;background:#e6eff3;margin:4px 3px}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button.danger{color:#982626;background:#fff0ee;border-color:#debaba}
+button:disabled{opacity:.5;cursor:default}
+#notice:not(:empty){padding:12px;background:#fff0c1;border-radius:7px;margin-bottom:12px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:#f1f5f8;white-space:nowrap}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.card{border:1px solid var(--line);background:#f6fafc;border-radius:8px;padding:15px}
+.card b{display:block;color:var(--accent);font-size:26px;margin:5px 0}
+.chart{margin:12px 0}.barrow{display:grid;grid-template-columns:minmax(125px,200px) 1fr 65px;align-items:center;gap:10px;margin:7px 0}
+.track{height:16px;background:#e8eff3;border-radius:4px;overflow:hidden}
+.fill{height:100%;background:#16838a;border-radius:4px}
+details{margin:12px 0}summary{cursor:pointer;font-weight:600}
+.bad{color:#a42626}.good{color:#176a49}.nowrap{white-space:nowrap}
+@media(max-width:650px){main{padding:8px}section{padding:12px}.barrow{grid-template-columns:110px 1fr 54px}.cards{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:white;font:11pt Arial,sans-serif}main{max-width:none;padding:0}header{background:white;color:#12344a;padding:0 0 12px}section{border:0;padding:0}#archive,#filters,#actions,#notice{display:none!important}.card,.track,.fill,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}.scroll{overflow:visible}tr,.card,.barrow{break-inside:avoid}table{font-size:9pt}}
+</style>
+</head>
+<body>
+<header><h1>Analisi statistica STEM</h1></header>
+<main>
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="archive">
+<h2>1. Archivio delle verifiche</h2>
+<label>Carica verifiche JSON<input id="files" type="file" accept=".json,application/json" multiple></label>
+<button id="backup" class="primary">Esporta archivio JSON</button>
+<button id="clear" class="danger">Ripulisci archivio</button>
+<p class="muted">Importa più file insieme. Le verifiche con lo stesso ID non vengono duplicate. L'archivio rimane nel browser quando il salvataggio locale è disponibile; esportalo per conservarne un backup. Nessun dato è inviato in rete.</p>
+<div id="archiveList" class="scroll"></div>
+</section>
+<section id="filters">
+<h2>2. Impostazioni dell'analisi</h2>
+<label>Modalità<select id="mode">
+<option value="annual">Andamento annuale della classe</option>
+<option value="compare">Confronto tra classi</option>
+</select></label>
+<label>Anno scolastico<select id="year"></select></label>
+<label id="classLabel">Classe<select id="classroom"></select></label>
+<label>Filtro sul titolo<input id="titleFilter" placeholder="Es. Matematica"></label>
+<label>Dal<input id="from" type="date"></label>
+<label>Al<input id="to" type="date"></label>
+<label>Tipo<select id="type"><option value="">Tutti</option><option>Ordinario</option><option>Personalizzata</option></select></label>
+<label>Versione<select id="version"><option value="">Tutte</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option value="BES">BES (Personalizzata)</option></select></label>
+<button id="resetFilters">Azzera filtri</button>
+</section>
+<section id="report" aria-live="polite"></section>
+<section id="actions">
+<button id="csv" class="primary">Esporta riepilogo CSV</button>
+<button id="csvStudents">Esporta andamento studenti CSV</button>
+<button id="print">Stampa / salva PDF</button>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const KEY='stem.analisi.archivio.v1';
+const SCHEMA='stem-analisi-archivio-v1';
+const maxima=[2,2,4,2];
+const entries=new Map();
+let current=null;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d=2)=>x==null?'—':Number(x).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const validNum=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;
+const personal=s=>s.type==='Personalizzata'||s.type==='Personalizzato';
+const hasManual=a=>a.manualPoints!=null;
+const hasDirect=s=>personal(s)&&validNum(s.directGrade,1,10);
+function notice(s){$('notice').textContent=s}
+function check(ok,msg){if(!ok)throw new Error(msg)}
+function isoDate(s){
+  if(!/^\d{6}$/.test(s||''))return '';
+  const d='20'+s.slice(4,6)+'-'+s.slice(2,4)+'-'+s.slice(0,2);
+  const t=new Date(d+'T00:00:00Z');
+  return Number.isFinite(t.getTime())&&t.toISOString().slice(0,10)===d?d:'';
+}
+function displayDate(p){const d=isoDate(p.date);return d?d.split('-').reverse().join('/'):'—'}
+
+// Schema e regole di valutazione compatibili con la scheda STEM v8.3.
+function validate(p){
+  check(p?.schema==='matematica-prova-v1'&&typeof p.id==='string'&&p.id.trim(),'Schema prova non compatibile');
+  for(const k of ['title','year','classroom'])check(typeof p[k]==='string'&&p[k].trim(),'Campo mancante: '+k);
+  p.date??='';
+  check(p.date===''||isoDate(p.date),'Data non valida (GGMMAA)');
+  check(Array.isArray(p.weights)&&p.weights.length>=1&&p.weights.length<=100&&p.weights.every(w=>validNum(w,0,10)),'Pesi non validi');
+  check(Array.isArray(p.students),'Elenco studenti non valido');
+  const ids=new Set();
+  for(const s of p.students){
+    check(typeof s?.id==='string'&&s.id&&typeof s.first==='string'&&s.first.trim()&&typeof s.last==='string'&&s.last.trim(),'Anagrafica non valida');
+    check(!ids.has(s.id),'ID studente duplicato');ids.add(s.id);
+    if(s.type==='Personalizzato')s.type='Personalizzata';
+    check(['Ordinario','Personalizzata'].includes(s.type)&&['A','B','C','D','E','BES'].includes(s.version)&&['Svolta','Assente','In bianco'].includes(s.presence),'Tipo, versione o stato non valido');
+    check(s.directGrade===undefined||(hasDirect(s)&&Math.abs(s.directGrade*10-Math.round(s.directGrade*10))<1e-8),'Voto diretto non valido');
+    check(Array.isArray(s.answers)&&s.answers.length===p.weights.length,'Numero di risposte incompatibile');
+    for(const a of s.answers){
+      check(a&&['non corretto','non svolto','corretto'].includes(a.state)&&Array.isArray(a.values)&&a.values.length===4&&a.values.every((v,j)=>validNum(v,0,maxima[j])),'Risposta o indicatore non valido');
+      check(!hasManual(a)||(validNum(a.manualPoints,0,10)&&a.state==='corretto'),'Punteggio manuale non valido');
+    }
+  }
+  return p;
+}
+function point(a,w){return hasManual(a)?a.manualPoints:a.state==='non svolto'?0:w*a.values.reduce((s,x)=>s+x,0)/10}
+function grade(p,s){
+  if(s.presence==='Assente')return null;
+  if(s.presence==='In bianco')return 1;
+  if(hasDirect(s))return s.directGrade;
+  if(Math.abs(p.weights.reduce((a,b)=>a+b,0)-10)>=1e-7||
+     s.answers.some((a,i)=>a.state==='non corretto'||(hasManual(a)&&a.manualPoints>p.weights[i])))return null;
+  return Math.round(10*Math.max(2,s.answers.reduce((sum,a,i)=>sum+point(a,p.weights[i]),0)))/10;
+}
+function stats(values){
+  const n=values.length,m=mean(values),a=[...values].sort((x,y)=>x-y);
+  return {n,mean:m,median:n?(a[Math.floor((n-1)/2)]+a[Math.floor(n/2)])/2:null,
+    sigma:n?Math.sqrt(mean(values.map(v=>(v-m)**2))):null,
+    min:n?a[0]:null,max:n?a[n-1]:null,pass:n?100*values.filter(v=>v>=6).length/n:null};
+}
+function grades(rows){return rows.map(r=>r.g).filter(v=>v!==null)}
+function matches(s,type,version){
+  return (!type||s.type===type)&&(!version||(version==='BES'?personal(s):s.version===version));
+}
+function chronological(a,b){return (isoDate(a.date)||'9999').localeCompare(isoDate(b.date)||'9999')||a.title.localeCompare(b.title,'it')||a.id.localeCompare(b.id)}
+
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify({schema:SCHEMA,records:[...entries.values()]}));return true}
+  catch(e){return false}
+}
+function restore(){
+  try{
+    const raw=localStorage.getItem(KEY);if(!raw)return;
+    const a=JSON.parse(raw);check(a.schema===SCHEMA&&Array.isArray(a.records),'Archivio non valido');
+    const valid=a.records.map(x=>({p:validate(x.p),on:x.on!==false}));
+    for(const e of valid)entries.set(e.p.id,e);
+  }catch(e){notice('Archivio locale non recuperabile: '+e.message)}
+}
+function fileProofs(data){
+  return data?.schema===SCHEMA&&Array.isArray(data.proofs)?data.proofs.map(validate):[validate(data)];
+}
+function insert(p){
+  const old=entries.get(p.id);
+  if(old&&JSON.stringify(old.p)===JSON.stringify(p))return 'duplicata';
+  if(old&&!confirm('Sostituire la verifica già presente «'+old.p.title+'» ('+old.p.classroom+') con la revisione importata?'))return 'ignorata';
+  entries.set(p.id,{p,on:old?old.on:true});return old?'aggiornata':'aggiunta';
+}
+$('files').onchange=async e=>{
+  const counter={aggiunta:0,aggiornata:0,duplicata:0,ignorata:0},errors=[];
+  for(const f of [...e.target.files]){
+    try{for(const p of fileProofs(JSON.parse(await f.text())))counter[insert(p)]++}
+    catch(err){errors.push(f.name+': '+err.message)}
+  }
+  e.target.value='';const saved=persist();render();
+  notice(Object.entries(counter).map(([k,v])=>v+' '+k).join(' · ')+(errors.length?' | '+errors.join(' | '):'')+(!saved?' | Salvataggio locale non disponibile. Esporta un backup.':''));
+};
+function download(text,name,type){
+  const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');
+  a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('backup').onclick=()=>download(JSON.stringify({schema:SCHEMA,proofs:[...entries.values()].map(e=>e.p)},null,2),'Archivio_statistico_STEM.json','application/json');
+$('clear').onclick=()=>{
+  if(!confirm('Eliminare tutte le verifiche dall’archivio di analisi locale? I JSON originali e la scheda di correzione non saranno modificati.'))return;
+  entries.clear();let ok=true;try{localStorage.removeItem(KEY)}catch(e){ok=false}
+  render();notice(ok?'Archivio azzerato.':'Interfaccia azzerata; cancellazione locale non confermata.');
+};
+function table(headers,rows){
+  return '<div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+const cells=arr=>arr.map(esc);
+function renderArchive(){
+  const all=[...entries.values()].sort((a,b)=>chronological(a.p,b.p));
+  $('archiveList').innerHTML=all.length?table(['Includi','Data','Titolo','Anno','Classe','Studenti',''],all.map(({p,on})=>[
+    '<input type="checkbox" data-use="'+esc(p.id)+'" '+(on?'checked':'')+' aria-label="Includi verifica">',
+    ...cells([displayDate(p),p.title,p.year,p.classroom,p.students.length]),
+    '<button data-remove="'+esc(p.id)+'">Rimuovi</button>'
+  ])):'<p class="muted">Nessuna verifica caricata.</p>';
+}
+$('archiveList').onchange=e=>{
+  const x=entries.get(e.target.dataset.use);if(!x)return;x.on=e.target.checked;
+  if(!persist())notice('Selezione non salvata nel browser.');report();
+};
+$('archiveList').onclick=e=>{
+  const id=e.target.dataset.remove;if(!entries.has(id))return;
+  if(!confirm('Rimuovere questa verifica dall’archivio di analisi?'))return;
+  entries.delete(id);const saved=persist();render();if(!saved)notice('Modifica non salvata nel browser.');
+};
+const uniq=a=>[...new Set(a)].sort((x,y)=>x.localeCompare(y,'it',{numeric:true}));
+function options(id,values){
+  const el=$(id),old=el.value;
+  el.innerHTML=values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('');
+  if(values.includes(old))el.value=old;
+}
+function syncControls(){
+  const proofs=[...entries.values()].map(e=>e.p);
+  options('year',uniq(proofs.map(p=>p.year)).reverse());
+  options('classroom',uniq(proofs.filter(p=>p.year===$('year').value).map(p=>p.classroom)));
+  $('classLabel').hidden=$('mode').value==='compare';
+  $('classLabel').style.display=$('mode').value==='compare'?'none':'inline-grid';
+}
+function selected(){
+  const mode=$('mode').value,year=$('year').value,cl=$('classroom').value;
+  const title=$('titleFilter').value.trim().toLocaleLowerCase('it');
+  const from=$('from').value,to=$('to').value;
+  return [...entries.values()].filter(e=>e.on).map(e=>e.p).filter(p=>
+    p.year===year&&(mode==='compare'||p.classroom===cl)&&
+    p.title.toLocaleLowerCase('it').includes(title)&&
+    (!from||(isoDate(p.date)&&isoDate(p.date)>=from))&&(!to||(isoDate(p.date)&&isoDate(p.date)<=to))
+  ).sort(chronological);
+}
+function makeGroups(proofs){
+  const type=$('type').value,version=$('version').value;
+  return proofs.map(p=>({p,rows:p.students.filter(s=>matches(s,type,version)).map(s=>({p,s,g:grade(p,s)}))}));
+}
+function groupBy(array,key){
+  const map=new Map();
+  for(const x of array){const k=key(x);if(!map.has(k))map.set(k,[]);map.get(k).push(x)}
+  return map;
+}
+function studentGroups(rows){
+  // L'ID, non il nome, identifica lo studente. La classe evita fusioni tra coorti.
+  return groupBy(rows,r=>JSON.stringify([r.p.year,r.p.classroom,r.s.id]));
+}
+function aggregates(groups){
+  const rows=groups.flatMap(e=>e.rows),gs=grades(rows),people=studentGroups(rows);
+  const perTest=groups.map(e=>mean(grades(e.rows))).filter(x=>x!==null);
+  const perStudent=[...people.values()].map(a=>mean(grades(a))).filter(x=>x!==null);
+  return {...stats(gs),tests:groups.length,people:people.size,total:rows.length,
+    absent:rows.filter(r=>r.s.presence==='Assente').length,
+    pending:rows.filter(r=>r.g===null&&r.s.presence!=='Assente').length,
+    bes:rows.filter(r=>personal(r.s)&&r.g!==null).length,
+    testMean:mean(perTest),studentMean:mean(perStudent)};
+}
+const pct=x=>x==null?'—':fmt(x,1)+'%';
+const card=(label,x,sub='')=>'<div class="card"><small>'+esc(label)+'</small><b>'+esc(x)+'</b><small>'+esc(sub)+'</small></div>';
+function bar(label,value,max=10,detail=fmt(value)){
+  const width=value===null?0:Math.min(100,Math.max(0,100*value/max));
+  return '<div class="barrow"><span>'+esc(label)+'</span><div class="track"><div class="fill" style="width:'+width+'%"></div></div><strong>'+esc(detail)+'</strong></div>';
+}
+function bins(gs){
+  const b=Array(10).fill(0);
+  for(const g of gs)b[Math.min(9,Math.max(0,Math.floor(g+0.5)-1))]++;
+  return b;
+}
+function histogram(groups){
+  const gs=grades(groups.flatMap(g=>g.rows));
+  if(!gs.length)return '<p class="muted">Nessun voto definitivo.</p>';
+  return '<div class="chart">'+bins(gs).map((n,i)=>bar(String(i+1),100*n/gs.length,100,n+' · '+pct(100*n/gs.length))).join('')+'</div>';
+}
+function summaryRow(label,m){
+  return [label,m.tests,m.people,m.n,fmt(m.mean),fmt(m.median),fmt(m.sigma),pct(m.pass),fmt(m.testMean),fmt(m.studentMean),m.bes,m.absent,m.pending];
+}
+const summaryHeaders=['Classe','Prove','Studenti distinti','Voti','Media','Mediana','σ','Sufficienti','Media prove','Media studenti','Voti BES','Assenze','Sospesi'];
+const testHeaders=['Data','Classe','Titolo','Studenti','Voti','Media','Mediana','σ','Sufficienti','Min','Max'];
+function examRow(g){
+  const m=stats(grades(g.rows));return [displayDate(g.p),g.p.classroom,g.p.title,g.rows.length,m.n,fmt(m.mean),fmt(m.median),fmt(m.sigma),pct(m.pass),fmt(m.min,1),fmt(m.max,1)];
+}
+function studentMatrix(groups){
+  const people=studentGroups(groups.flatMap(g=>g.rows));
+  const tests=groups.map(g=>g.p);
+  const result=[...people.values()].map(rows=>{
+    const last=rows.at(-1),byTest=new Map(rows.map(r=>[r.p.id,r]));
+    const valid=rows.filter(r=>r.g!==null),m=stats(grades(rows));
+    const dated=valid.filter(r=>isoDate(r.p.date));
+    const delta=dated.length>=2&&isoDate(dated[0].p.date)!==isoDate(dated.at(-1).p.date)?dated.at(-1).g-dated[0].g:null;
+    return {name:last.s.last+' '+last.s.first,id:last.s.id,marks:tests.map(p=>{
+      const r=byTest.get(p.id);return !r?'—':r.g!==null?fmt(r.g,1):r.s.presence==='Assente'?'A':'N';
+    }),n:m.n,mean:m.mean,sigma:m.sigma,delta};
+  }).sort((a,b)=>a.name.localeCompare(b.name,'it')||a.id.localeCompare(b.id));
+  const counts=groupBy(result,x=>x.name);
+  const conflicts=[...counts.values()].filter(a=>a.length>1).length;
+  return {result,conflicts,headers:['Studente','ID',...tests.map((p,i)=>(i+1)+'. '+displayDate(p)+' '+p.title),'N','Media','σ','Δ finale−iniziale'],
+    rows:result.map(r=>[r.name,r.id,...r.marks,r.n,fmt(r.mean),fmt(r.sigma),fmt(r.delta,1)])};
+}
+function exerciseDetails(groups){
+  return groups.map(g=>{
+    const p=g.p;
+    const rows=p.weights.map((w,i)=>{
+      const eligible=g.rows.filter(r=>r.s.presence==='Svolta'&&['corretto','non svolto'].includes(r.s.answers[i].state)&&(!hasManual(r.s.answers[i])||r.s.answers[i].manualPoints<=w));
+      const points=eligible.map(r=>point(r.s.answers[i],w)),m=stats(points);
+      return cells(['Q'+(i+1),fmt(w),m.n,fmt(m.mean),w>0&&m.mean!==null?pct(100*m.mean/w):'—',fmt(m.sigma)]);
+    });
+    return '<details><summary>'+esc(displayDate(p)+' · '+p.title+' · '+p.classroom)+'</summary>'+table(['Esercizio','Peso','Valutati','Media punti','Media %','σ punti'],rows)+'</details>';
+  }).join('');
+}
+function report(){
+  const groups=makeGroups(selected()),mode=$('mode').value;
+  const output=$('report');
+  if(!groups.length){
+    current=null;output.innerHTML='<h2>3. Analisi statistica</h2><p class="muted">Nessuna prova corrisponde alla selezione.</p>';
+    $('csv').disabled=$('csvStudents').disabled=true;return;
+  }
+  const total=aggregates(groups);
+  const classes=groupBy(groups,g=>g.p.classroom);
+  const classRows=[...classes].sort((a,b)=>a[0].localeCompare(b[0],'it',{numeric:true})).map(([cl,g])=>summaryRow(cl,aggregates(g)));
+  const testRows=groups.map(examRow);
+  const matrix=mode==='annual'?studentMatrix(groups):null;
+  current={mode,classRows,testRows,matrix};
+  $('csv').disabled=false;$('csvStudents').disabled=!matrix;
+  const label=mode==='annual'?'Andamento annuale · '+$('classroom').value:'Confronto tra classi';
+  output.innerHTML='<h2>3. '+esc(label)+' · '+esc($('year').value)+'</h2>'+
+    '<p class="muted">'+esc(groups.length+' verifiche selezionate · '+($('type').value||'Tutti i tipi')+' · '+($('version').value||'Tutte le versioni'))+'</p>'+
+    '<div class="cards">'+card('Voti definitivi',total.n,total.total+' esiti selezionati')+
+    card('Studenti distinti',total.people)+card('Media dei voti',fmt(total.mean),'Ogni voto ha lo stesso peso')+
+    card('Media delle prove',fmt(total.testMean),'Ogni prova ha lo stesso peso')+
+    card('Media degli studenti',fmt(total.studentMean),'Ogni studente ha lo stesso peso')+
+    card('Deviazione standard',fmt(total.sigma),'Descrittiva (N)')+
+    card('Sufficienze',pct(total.pass))+card('Voti BES',total.bes)+'</div>'+
+    '<p class="muted">Assenze: '+total.absent+' · Voti non definitivi: '+total.pending+'. Le prove in bianco valgono 1. Le medie escludono assenze e voti sospesi.</p>'+
+    '<h3>Riepilogo per classe</h3>'+table(summaryHeaders,classRows.map(cells))+
+    (mode==='compare'?'<h3>Media dei voti per classe</h3><div class="chart">'+[...classes].map(([cl,g])=>bar(cl,aggregates(g).mean)).join('')+'</div>':'')+
+    '<h3>'+ (mode==='annual'?'Andamento cronologico delle prove':'Risultati delle singole prove')+'</h3>'+
+    '<div class="chart">'+groups.map(g=>bar(displayDate(g.p)+' · '+g.p.classroom+' · '+g.p.title,mean(grades(g.rows)))).join('')+'</div>'+
+    table(testHeaders,testRows.map(cells))+
+    '<h3>Distribuzione dei voti</h3><p class="muted">Frequenze per intervalli di ampiezza 1 centrati sui voti interi. La sufficienza è calcolata sui voti effettivi.</p>'+
+    (mode==='compare'?[...classes].map(([cl,g])=>'<details open><summary>Classe '+esc(cl)+'</summary>'+histogram(g)+'</details>').join(''):histogram(groups))+
+    (matrix?'<h3>Andamento individuale</h3><p class="muted">Le righe sono collegate tramite ID univoco. A = assente; N = voto non definitivo; — = non presente. Δ confronta il primo e l’ultimo voto datato.</p>'+
+      (matrix.conflicts?'<p class="bad">Attenzione: '+matrix.conflicts+' nomi ricorrono con ID differenti. Non sono stati fusi automaticamente.</p>':'')+
+      table(matrix.headers,matrix.rows.map(cells)):'')+
+    '<h3>Statistiche per esercizio</h3><p class="muted">Analizzate separatamente per prova: non si confrontano quesiti diversi come se fossero identici. Le prove con solo voto diretto non generano punteggi artificiali.</p>'+exerciseDetails(groups)+
+    '<details><summary>Interpretazione statistica</summary><p>La media dei voti pesa ogni valutazione definitiva allo stesso modo. La media delle prove pesa allo stesso modo ciascuna verifica con voti definitivi. La media degli studenti pesa allo stesso modo ciascun allievo con almeno un voto definitivo. La deviazione standard è descrittiva, con denominatore N. Il confronto non dimostra differenze di apprendimento se le verifiche hanno difficoltà, contenuti o criteri differenti. Utilizza il filtro sul titolo e la selezione delle prove per rendere omogeneo il confronto. Non fondere ID distinti sulla sola base del nome.</p></details>';
+}
+function render(){renderArchive();syncControls();report()}
+for(const id of ['mode','year','classroom'])$(id).onchange=()=>{syncControls();report()};
+for(const id of ['titleFilter','from','to','type','version'])$(id).oninput=report;
+$('resetFilters').onclick=()=>{for(const id of ['titleFilter','from','to','type','version'])$(id).value='';report()};
+function csv(headers,rows,name){
+  const safe=x=>{let s=String(x??'');if(/^[=+@-]/.test(s)&&!/^-?\d+(,\d+)?%?$/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const text=[headers,...rows].map(r=>r.map(safe).join(';')).join('\r\n');
+  download('\uFEFF'+text,name,'text/csv;charset=utf-8');
+}
+$('csv').onclick=()=>{if(current)csv(current.mode==='compare'?summaryHeaders:testHeaders,current.mode==='compare'?current.classRows:current.testRows,'Riepilogo_STEM.csv')};
+$('csvStudents').onclick=()=>{if(current?.matrix)csv(current.matrix.headers,current.matrix.rows,'Andamento_studenti_STEM.csv')};
+$('print').onclick=()=>window.print();
+restore();render();
+</script>
+</body>
+</html>

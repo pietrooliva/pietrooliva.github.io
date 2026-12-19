@@ -1,0 +1,982 @@
+{
+  "schema": "matematica-prova-v1",
+  "id": "8b0270e6-d66d-4e03-a971-9c309c59f5d3",
+  "title": "Verifica di fisica - SIMULAZIONE",
+  "date": "181226",
+  "year": "2026/2027",
+  "classroom": "4C",
+  "weights": [
+    2.5,
+    2.5,
+    2.5,
+    2.5
+  ],
+  "students": [
+    {
+      "id": "266a3b79-69f6-4691-95e6-7e47c610f147",
+      "first": "Alessia",
+      "last": "Bianchi",
+      "version": "B",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            2.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            2.5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "23960831-4b3a-4dca-8ce2-8856ca35e57b",
+      "first": "Matteo",
+      "last": "Bruno",
+      "version": "C",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            2.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            2,
+            0.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            0.5,
+            0.5,
+            2,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            0.5,
+            2,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cf65fac2-3d6b-4861-b67e-295d4aa8918b",
+      "first": "Giulia",
+      "last": "Caruso",
+      "version": "A",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            2,
+            3.5,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            2,
+            3,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3.5,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            2.5,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1594a99f-e678-41c8-ad77-a82e6323b2cc",
+      "first": "Lorenzo",
+      "last": "Conti",
+      "version": "A",
+      "type": "Personalizzata",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3.5,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            2,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            1.5,
+            2.5,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9f865042-e8fa-486a-90cd-c5fb38b62cc9",
+      "first": "Sofia",
+      "last": "Costa",
+      "version": "C",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            1.5,
+            3.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            2,
+            3.5,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            1.5,
+            4,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16428e8d-525e-466d-b62a-4d4085453d7c",
+      "first": "Davide",
+      "last": "De Luca",
+      "version": "A",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            1.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            0.5,
+            0.5,
+            1.5,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "37afe995-4c43-4045-99e8-0a7213be2ab5",
+      "first": "Emma",
+      "last": "Esposito",
+      "version": "C",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            1,
+            3,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            2,
+            3.5,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            2.5,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "88f2d436-39e3-41a9-a12b-ba63acf16d88",
+      "first": "Andrea",
+      "last": "Ferrari",
+      "version": "C",
+      "type": "Personalizzata",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            1,
+            2.5,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            2.5,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            2,
+            0.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            2.5,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01c74da4-4c14-468d-a1aa-9e373bcacca4",
+      "first": "Chiara",
+      "last": "Gallo",
+      "version": "C",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            2,
+            3.5,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            2.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "83d14b89-9371-4bb9-aa88-6ce7da1b2ece",
+      "first": "Luca",
+      "last": "Greco",
+      "version": "B",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            3,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            2,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            0.5,
+            2,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            2.5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f374894c-1ddd-4a67-93c6-ac4653b6bf42",
+      "first": "Alice",
+      "last": "Leone",
+      "version": "B",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            2.5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b12c5c1c-3842-4172-a7ee-fa1bdee61211",
+      "first": "Marco",
+      "last": "Lombardi",
+      "version": "B",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            2.5,
+            0.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            2,
+            3,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            0.5,
+            1,
+            1.5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "642640f8-c8ec-4dc8-9b2e-3acecf116065",
+      "first": "Sara",
+      "last": "Mancini",
+      "version": "A",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            2,
+            3.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            2,
+            4,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            2,
+            4,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dea7f4ac-21a8-4918-9e18-23e4cb68743a",
+      "first": "Gabriele",
+      "last": "Marino",
+      "version": "A",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            2,
+            0.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            0.5,
+            0.5,
+            1.5,
+            0.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            0.5,
+            0.5,
+            1.5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "73ea89ae-1b98-4ed2-a775-1868107d6825",
+      "first": "Elena",
+      "last": "Moretti",
+      "version": "A",
+      "type": "Personalizzata",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            2.5,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            1.5,
+            3,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            2.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            3,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a8ebf055-1d20-430e-b344-0bd88369b20f",
+      "first": "Tommaso",
+      "last": "Ricci",
+      "version": "C",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            1.5,
+            4,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            2.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            3.5,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            1,
+            3.5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f61aeeb3-0e7d-4e8b-a11c-78cd03f8d703",
+      "first": "Anna",
+      "last": "Rinaldi",
+      "version": "C",
+      "type": "Personalizzata",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            4,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            0.5,
+            2,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            3,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            2,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fe59f3d1-cf77-42e6-9d15-a3caba0e4810",
+      "first": "Federico",
+      "last": "Romano",
+      "version": "A",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            2,
+            0.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            1.5,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            0.5,
+            1.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a99e67dd-12ca-40fb-b6a5-0def54b7ac87",
+      "first": "Martina",
+      "last": "Rossi",
+      "version": "C",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            2,
+            1.5,
+            3.5,
+            2
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            2.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3.5,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e1bf0aed-6782-4517-98db-bdd7aa413876",
+      "first": "Nicola",
+      "last": "Russo",
+      "version": "B",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            2.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1,
+            1.5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2a1a19f-60a1-4964-940a-ec443f9f6bb1",
+      "first": "Francesca",
+      "last": "Villa",
+      "version": "BES",
+      "type": "Ordinario",
+      "presence": "Svolta",
+      "answers": [
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            2,
+            3.5,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1,
+            2.5,
+            1
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1.5,
+            1.5,
+            3,
+            1.5
+          ]
+        },
+        {
+          "state": "corretto",
+          "values": [
+            1,
+            1.5,
+            2.5,
+            1.5
+          ]
+        }
+      ]
+    }
+  ]
+}

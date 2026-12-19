@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="it">
+  <!-- Created by Prof. Pietro Oliva v8.3 (2026) -->
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      Scheda di Tecnica
+    </title>
+    <!-- Stili incorporati: il file funziona anche senza connessione. -->
+    <style>
+      body {
+        font:16px system-ui;
+        margin:0;
+        background:#f1f5f9;
+        color:#183047
+      }
+      header {
+        background:#12344a;
+        color:white;
+        padding:24px
+      }
+      main {
+        max-width:1150px;
+        margin:auto;
+        padding:20px
+      }
+      section {
+        background:white;
+        border-radius:12px;
+        padding:20px;
+        margin-bottom:18px;
+        box-shadow:0 2px 8px #1231
+      }
+      h1 {
+        margin:0
+      }
+      h2 {
+        font-size:20px
+      }
+      label {
+        display:inline-grid;
+        gap:5px;
+        margin:6px 12px 8px 0;
+        font-size:14px
+      }
+      input,select,button {
+        font:inherit;
+        padding:8px;
+        border:1px solid #b4c5d1;
+        border-radius:6px
+      }
+      button {
+        cursor:pointer;
+        background:#e7f0f5;
+        color:#12344a;
+        margin:4px
+      }
+      button.primary {
+        background:#006d77;
+        color:white
+      }
+      button.danger {
+        background:#fff1f0;
+        color:#991f1f;
+        border-color:#dba3a3;
+      }
+      button.danger:hover {
+        background:#fce0de;
+      }
+      input[type=number] {
+        width:85px
+      }
+      table {
+        border-collapse:collapse;
+        width:100%
+      }
+      td,th {
+        text-align:left;
+        padding:9px;
+        border-bottom:1px solid #dde5eb
+      }
+      th {
+        font-size:13px
+      }
+      small,.muted {
+        color:#5b6f7d
+      }
+      #notice {
+        position:sticky;
+        top:0;
+        background:#fff0c1;
+        padding:10px;
+        z-index:2
+      }
+      #notice:empty {
+        display:none
+      }
+      .scroll {
+        overflow:auto
+      }
+      .grade {
+        font-size:28px;
+        font-weight:bold;
+        color:#006d77
+      }
+      .bad {
+        color:#a12424
+      }
+      details {
+        margin:12px 0
+      }
+      a {
+        color:#006d77
+      }
+      @media(max-width:650px) {
+        main {
+          padding:8px
+        }
+        section {
+          padding:12px
+        }
+        td,th {
+          padding:5px
+        }
+      }
+    
+      #studentPrintSheet { display: none; }
+      @media print {
+        @page { size: A4; margin: 15mm; }
+        body.printing-student { background: white; color: black; font: 11pt Arial, sans-serif; }
+        body.printing-student > :not(#studentPrintSheet) { display: none !important; }
+        body.printing-student #studentPrintSheet { display: block; }
+        #studentPrintSheet h1 { font-size: 20pt; }
+        #studentPrintSheet h2 { font-size: 15pt; }
+        #studentPrintSheet table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+        #studentPrintSheet th, #studentPrintSheet td { border: 1px solid #999; padding: 6px; text-align: left; }
+        #studentPrintSheet thead { display: table-header-group; }
+        #studentPrintSheet tr { break-inside: avoid; }
+        #studentPrintSheet .print-note { font-size: 9pt; }
+      }
+    
+      .stat-panels {display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}.stat-panel {border:1px solid #dce7ef;border-radius:14px;padding:18px;background:white}.stat-panel h3{margin:0 0 8px}.stat-panel svg{width:100%;height:auto;display:block}.band-row{margin:14px 0}.band-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:6px}.band-track{background:#edf2f6;height:12px;border-radius:6px;overflow:hidden}.band-fill{height:100%;border-radius:6px}
+      .stat-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:18px 0}
+      .stat-card {background:#f4f8fb;border:1px solid #dce7ef;border-radius:12px;padding:16px}
+      .stat-card span {display:block;color:#526879;font-size:13px}
+      .stat-card strong {display:block;font-size:29px;color:#12344a;margin:5px 0;font-variant-numeric:tabular-nums}
+      .stat-card small {font-size:12px}.stat-chart {border:1px solid #dce7ef;border-radius:16px;padding:18px;background:linear-gradient(145deg,#fff,#f5fafb)}
+      .stat-chart h3 {margin:0 0 5px}.stat-chart svg {display:block;width:100%;height:auto;min-width:540px}
+      .stat-legend {display:flex;gap:18px;flex-wrap:wrap;font-size:13px;margin:12px 0}.stat-dot {display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+      .stat-note {font-size:13px;color:#526879;line-height:1.6}.stat-empty {text-align:center;padding:38px 15px;color:#526879}
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>
+        Scheda di valutazione • Materia: tecnica • Prof.: Mario Rossi
+      </h1>
+      <p>
+        IC Baccano - Roma · v8.3 offline
+      </p>
+    </header>
+    <div id="notice" role="status">
+    </div>
+    <main>
+      <section>
+        <h2>
+          1. Configurazione della prova
+        </h2>
+        <label>
+          Titolo
+          <input id="title">
+        </label>
+        <label>
+          Data (GGMMAA)
+          <input id="date" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="281026" aria-label="Data della prova in formato GGMMAA">
+        </label>
+        <label>
+          Anno scolastico
+          <input id="year" placeholder="2026/2027">
+        </label>
+        <label>
+          Classe
+          <input id="classroom" placeholder="3A">
+        </label>
+        <label>
+          Quesiti
+          <input id="count" type="number" min="1" max="100">
+        </label>
+        <button id="resize">
+          Applica numero
+        </button>
+        <button id="equal">
+          Distribuisci pesi a 10
+        </button>
+        <div id="weights">
+        </div>
+        <p id="weightStatus">
+        </p>
+        <button id="new" type="button" title="Azzera la prova corrente e conserva l’anagrafica">
+          Nuova prova
+        </button>
+        <button id="clearAll" type="button" class="danger" title="Azzera la prova e l’anagrafica registrate in questo browser">
+          Ripulisci tutto
+        </button>
+      </section>
+      <section>
+        <h2>
+          2. Studenti
+        </h2>
+        <label>
+          Nome
+          <input id="first">
+        </label>
+        <label>
+          Cognome
+          <input id="last">
+        </label>
+        <button id="add" class="primary">
+          Aggiungi studente
+        </button>
+        <br>
+        <label>
+          Studenti dell’anagrafica per classe e anno
+          <select id="registrySelect">
+          </select>
+        </label>
+        <button id="reuse">
+          Inserisci nella prova
+        </button>
+        <details id="classRecovery" open>
+          <summary><strong>Recupera una classe dall’anagrafica</strong></summary>
+          <p class="muted">Seleziona anno e classe per visualizzare gli studenti già registrati. Puoi inserirli nella prova corrente senza duplicazioni.</p>
+          <label>Anno scolastico<select id="recoveryYear"></select></label>
+          <label>Classe<select id="recoveryClass"></select></label>
+          <div id="recoveryList" class="scroll" aria-live="polite"></div>
+          <button type="button" id="recoveryAll">Seleziona tutti</button>
+          <button type="button" id="recoveryNone">Deseleziona tutti</button>
+          <button type="button" id="recoveryAdd" class="primary">Inserisci selezionati nella prova</button>
+        </details>
+        <div style="text-align:left"><button id="sortStudents" type="button" style="font-size:12px;padding:5px 8px;margin:4px 0" title="Ordina per cognome dalla A alla Z">Ordina per cognome ↑</button></div>
+        <div id="students">
+        </div>
+      </section>
+      <section id="editor">
+      </section>
+      <section>
+        <h2>
+          3. Statistiche della prova
+        </h2>
+        <label>
+          Tipo
+          <select id="filterType">
+            <option value="">
+              Tutti
+            </option>
+            <option>
+              Ordinario
+            </option>
+            <option>
+              Personalizzata
+            </option>
+          </select>
+        </label>
+        <label>
+          Versione
+          <select id="filterVersion">
+            <option value="">
+              Tutte
+            </option>
+            <option>
+              A
+            </option>
+            <option>
+              B
+            </option>
+            <option>
+              C
+            </option>
+            <option>
+              D
+            </option>
+            <option>
+              E
+            </option>
+            <option value="BES">
+              BES (Personalizzata)
+            </option>
+          </select>
+        </label>
+        <div id="stats">
+        </div>
+      </section>
+      <section>
+        <h2>
+          Anagrafica persistente
+        </h2>
+        <p id="registryInfo">
+        </p>
+        <button id="save" class="primary">
+          Esporta prova JSON
+        </button>
+        <button id="saveRegistry" type="button">
+          Esporta anagrafica JSON
+        </button>
+        <label>
+          Importa JSON (prova o anagrafica)
+          <input type="file" id="import" accept=".json">
+        </label>
+        <details>
+          <summary>
+            Regole e conservazione dei dati
+          </summary>
+          <p>
+            Ogni quesito contribuisce al voto con peso × (A+B+C+D)/10. I massimi interni sono 2, 2, 4 e 2; sono ammessi valori frazionari. La somma dei pesi deve essere 10. Per una prova svolta il voto è max(2, punteggio ponderato), arrotondato al decimo. Sufficienza da 6,0.
+          </p>
+          <p>
+            «Non corretto» indica correzione ancora da completare e sospende il voto finale. «Non svolto» assegna zero al quesito. «Corretto» indica quesito valutato, anche se completamente errato. Assente: nessun voto. Prova in bianco: 1,0. Assenti e correzioni incomplete sono esclusi dalle statistiche dei voti; le prove in bianco sono incluse.
+          </p>
+          <p>
+            Per le prove personalizzate svolte è possibile assegnare un voto finale diretto (1–10), indipendente dai quesiti. Il voto diretto entra nelle statistiche e nei PDF; cancellando il campo si ripristina il calcolo automatico.
+          </p>
+          <p>
+            All’apertura viene ripristinata l’ultima prova, insieme all’anagrafica, se il salvataggio automatico del browser è disponibile. «Nuova prova» azzera soltanto la prova corrente; «Ripulisci tutto» azzera anche l’intera anagrafica locale. Entrambi chiedono conferma. I JSON già esportati non vengono modificati. Esporta la prova e, se necessario, l’anagrafica separatamente prima di azzerare: i JSON costituiscono l’archivio permanente, indipendente dal browser. Il JSON della prova contiene configurazione, studenti e correzioni. L’importazione della prova sostituisce la prova corrente e unisce gli studenti all’anagrafica. Nessun dato viene trasmesso in rete.
+          </p>
+          <p>
+            Nelle statistiche, il filtro BES seleziona tutte le prove di tipo «Personalizzata», indipendentemente dalla lettera assegnata. I filtri A–E conservano invece il loro significato originale (versione effettivamente assegnata).
+          </p>
+          <p>
+            Gli indicatori sono A (Comprensione), B (Metodo), C (Procedimento
+            &amp;
+            Calcoli) e D (Risultato), con massimi rispettivamente di 2, 2, 4 e 2 punti. Le intestazioni della griglia e le etichette accessibili riportano le descrizioni complete.
+          </p>
+        </details>
+      </section>
+    </main>
+    <!-- Logica applicativa: nessuna libreria o risorsa esterna richiesta. -->
+    <script>
+      'use strict';
+
+      // Configurazione condivisa: ogni indicatore definisce lettera, descrizione e punteggio massimo.
+      // L’ordine A–D resta invariato per garantire compatibilità con i JSON già esportati.
+      const $ = id => document.getElementById(id),
+        versioni = ['A', 'B', 'C', 'D', 'E', 'BES'],
+        tipiProva = ['Ordinario', 'Personalizzata'],
+        statiQuesito = ['non corretto', 'non svolto', 'corretto'],
+        indicatori = [{
+          codice: 'A',
+          descrizione: 'Comprensione',
+          massimo: 2
+        }, {
+          codice: 'B',
+          descrizione: 'Metodo',
+          massimo: 2
+        }, {
+          codice: 'C',
+          descrizione: 'Procedimento & Calcoli',
+          massimo: 4
+        }, {
+          codice: 'D',
+          descrizione: 'Risultato',
+          massimo: 2
+        }];
+
+      // Genera un identificativo univoco, anche nei browser senza crypto.randomUUID.
+      const uid = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+
+      // Crea una prova vuota con cinque quesiti di peso 2: il totale iniziale è 10.
+      const fresh = () => ({
+        schema: 'matematica-prova-v1',
+        id: uid(),
+        title: 'Verifica di matematica',
+        date: '',
+        year: '2026/2027',
+        classroom: '',
+        weights: [2, 2, 2, 2, 2],
+        students: []
+      });
+
+      // Stato dell’applicazione: prova corrente, anagrafica e studente selezionato.
+      // Le chiavi e gli schemi originali restano invariati per compatibilità.
+      const storageKeys = Object.freeze({
+        prova: 'matematica.prova',
+        anagrafica: 'matematica.anagrafica'
+      });
+      const freshRegistry = () => ({
+        schema: 'matematica-anagrafica-v1',
+        students: []
+      });
+      let prova = fresh(),
+        anagrafica = freshRegistry(),
+        studenteSelezionato = null;
+
+      // Protegge il testo inserito nell’HTML, inclusi nomi e dati importati.
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[c]);
+
+      // Mostra un messaggio nell’area di stato accessibile.
+      function say(s) {
+        $('notice').textContent = s;
+      }
+      // Salva prova e anagrafica nel browser. L’esportazione JSON resta il backup portabile.
+      function persist() {
+        try {
+          localStorage.setItem(storageKeys.prova, JSON.stringify(prova));
+          localStorage.setItem(storageKeys.anagrafica, JSON.stringify(anagrafica));
+          return true;
+        } catch (e) {
+          say('Salvataggio automatico non disponibile: esporta i JSON per conservare il lavoro.');
+          return false;
+        }
+      }
+
+      // Accetta il totale 10 con una piccola tolleranza per l’aritmetica in virgola mobile.
+      function validWeights() {
+        return prova.weights.every(w => Number.isFinite(w) && w >= 0) && Math.abs(prova.weights.reduce((a, b) => a + b, 0) - 10) < 1e-7;
+      }
+
+      // Regole del voto: assente senza voto; prova in bianco 1; prova svolta minimo 2.
+      // Le correzioni incomplete o i pesi non validi sospendono il voto della prova svolta.
+      // Ogni quesito vale peso × somma degli indicatori / 10; arrotondamento finale al decimo.
+      const hasManualPoints = a => a.manualPoints !== undefined && a.manualPoints !== null;
+      const questionPoints = (a, i) => hasManualPoints(a) ? a.manualPoints : (a.state === 'non svolto' ? 0 : prova.weights[i] * a.values.reduce((sum, v) => sum + v, 0) / 10);
+      // v7: voto diretto per le prove personalizzate, indipendente dalla griglia.
+      const hasDirectGrade = s => s.type === 'Personalizzata' &&
+        typeof s.directGrade === 'number' && Number.isFinite(s.directGrade);
+      function grade(studente) {
+        if (studente.presence === 'Assente') return null;
+        if (studente.presence === 'In bianco') return 1;
+        if (hasDirectGrade(studente)) return studente.directGrade;
+
+        const correzioneIncompleta = studente.answers.some(
+          risposta => risposta.state === 'non corretto'
+        );
+        if (!validWeights() || correzioneIncompleta || studente.answers.some((a, i) => hasManualPoints(a) && (a.manualPoints < 0 || a.manualPoints > prova.weights[i]))) return null;
+
+        const punteggioPonderato = studente.answers.reduce((totale, risposta, indice) => totale + questionPoints(risposta, indice), 0);
+
+        const votoConMinimo = Math.max(2, punteggioPonderato);
+        return Math.round(votoConMinimo * 10) / 10;
+      }
+
+      // Visualizza un decimale con virgola italiana; il trattino indica assenza di voto.
+      const fmt = n => n === null ? '—' : n.toFixed(1).replace('.', ',');
+
+      // Ogni nuovo quesito parte non corretto, con tutti i punteggi a zero.
+      const answer = () => ({
+        state: 'non corretto',
+        values: indicatori.map(() => 0)
+      });
+
+      // Aggiorna o inserisce lo studente nell’anagrafica, associando classe e anno.
+      function upsert(s) {
+        let r = anagrafica.students.find(r => r.id === s.id);
+        if (!r) {
+          r = {
+            id: s.id,
+            first: s.first,
+            last: s.last,
+            classes: {}
+          };
+          anagrafica.students.push(r);
+        }
+        r.first = s.first;
+        r.last = s.last;
+        r.classes[prova.year] = prova.classroom;
+      }
+
+      // Costruisce le opzioni di un menu, conservando la selezione corrente.
+      function options(arr, value) {
+        return arr.map(v => `<option ${v === value ? 'selected' : ''}>${esc(v)}</option>`).join('');
+      }
+
+      // Aggiorna configurazione, risultati, anagrafica e griglia di correzione.
+      function render() {
+        for (const k of ['title', 'date', 'year', 'classroom']) $(k).value = prova[k] || '';
+        $('count').value = prova.weights.length;
+        $('weights').innerHTML = prova.weights.map((w, i) => `<label>Q${i + 1} · peso<input aria-label="Peso quesito ${i + 1}" type="number" min="0" max="10" step="any" value="${w}" data-weight="${i}">
+                </label>`).join('');
+        renderResults(false);
+        renderRegistry();
+        renderRecovery();
+        renderEditor();
+      }
+
+      // Mostra nell’elenco di riutilizzo solo gli studenti della classe e dell’anno correnti.
+      function renderRegistry() {
+        const rs = anagrafica.students.filter(r => r.classes[prova.year] === prova.classroom);
+        $('registrySelect').innerHTML = '<option value="">Seleziona…</option>' + rs.map(r => `<option value="${esc(r.id)}">${esc(r.last + ' ' + r.first)}</option>`).join('');
+        $('registryInfo').textContent = `${anagrafica.students.length} studenti con ID univoci e classe associata a ciascun anno scolastico.`;
+      }
+
+      // v8: ricerca autonoma per anno e classe nell'anagrafica persistente.
+      const recoverySort = new Intl.Collator('it', {sensitivity:'base', numeric:true});
+      function recoveryStudents() {
+        const year = $('recoveryYear').value, classroom = $('recoveryClass').value;
+        return anagrafica.students.filter(r => r.classes?.[year] === classroom)
+          .sort((a,b) => recoverySort.compare(a.last,b.last) || recoverySort.compare(a.first,b.first));
+      }
+      function renderRecovery(preserve = true) {
+        const years = [...new Set(anagrafica.students.flatMap(r => Object.keys(r.classes || {})))].sort().reverse();
+        const oldYear = preserve ? $('recoveryYear').value : '';
+        const year = years.includes(oldYear) ? oldYear : (years.includes(prova.year) ? prova.year : years[0] || '');
+        $('recoveryYear').innerHTML = years.map(y => `<option value="${esc(y)}">${esc(y)}</option>`).join('');
+        $('recoveryYear').value = year;
+        const classes = [...new Set(anagrafica.students.map(r => r.classes?.[year]).filter(Boolean))].sort(recoverySort.compare);
+        const oldClass = preserve ? $('recoveryClass').value : '';
+        const classroom = classes.includes(oldClass) ? oldClass : (classes.includes(prova.classroom) ? prova.classroom : classes[0] || '');
+        $('recoveryClass').innerHTML = classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        $('recoveryClass').value = classroom;
+        renderRecoveryList();
+      }
+      function renderRecoveryList() {
+        const records = recoveryStudents();
+        const already = new Set(prova.students.map(s => s.id));
+        $('recoveryList').innerHTML = records.length ?
+          `<p>${records.length} studenti trovati · ${records.filter(r=>already.has(r.id)).length} già nella prova.</p><table><thead><tr><th>Seleziona</th><th>Studente</th><th>Stato</th></tr></thead><tbody>${records.map(r => `<tr><td><input type="checkbox" data-recover="${esc(r.id)}" ${already.has(r.id) ? 'disabled' : 'checked'} aria-label="Seleziona ${esc(r.last+' '+r.first)}"></td><td>${esc(r.last+' '+r.first)}</td><td>${already.has(r.id) ? 'Già presente' : 'Disponibile'}</td></tr>`).join('')}</tbody></table>` :
+          '<p class="muted">Nessuno studente trovato per anno e classe selezionati.</p>';
+      }
+      $('recoveryYear').onchange = () => {
+        const year = $('recoveryYear').value;
+        const classes = [...new Set(anagrafica.students.map(r => r.classes?.[year]).filter(Boolean))].sort(recoverySort.compare);
+        $('recoveryClass').innerHTML = classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        renderRecoveryList();
+      };
+      $('recoveryClass').onchange = renderRecoveryList;
+      $('recoveryAll').onclick = () => $('recoveryList').querySelectorAll('input[data-recover]:not(:disabled)').forEach(el => el.checked = true);
+      $('recoveryNone').onclick = () => $('recoveryList').querySelectorAll('input[data-recover]:not(:disabled)').forEach(el => el.checked = false);
+      $('recoveryAdd').onclick = () => {
+        const ids = [...$('recoveryList').querySelectorAll('input[data-recover]:checked:not(:disabled)')].map(el => el.dataset.recover);
+        if (!ids.length) return say('Seleziona almeno uno studente non ancora presente.');
+        const existing = new Set(prova.students.map(s => s.id));
+        let added = 0;
+        for (const id of ids) {
+          if (existing.has(id)) continue;
+          const r = anagrafica.students.find(s => s.id === id);
+          if (!r) continue;
+          prova.students.push({id:r.id,first:r.first,last:r.last,version:'A',type:'Ordinario',presence:'Svolta',answers:prova.weights.map(answer)});
+          existing.add(id);
+          added++;
+        }
+        if (added) {
+          // Non cambiare l'associazione storica classe/anno degli studenti recuperati.
+          studenteSelezionato = ids.find(id => existing.has(id)) || studenteSelezionato;
+          persist(); render();
+        }
+        say(`${added} studenti inseriti nella prova. Gli studenti già presenti non sono stati duplicati.`);
+      };
+
+      // Riepiloga pesi e studenti, poi aggiorna le statistiche.
+      function renderResults(refreshRecovery = true) {
+        $('weightStatus').textContent = `Somma pesi: ${prova.weights.reduce((a, b) => a + b, 0).toFixed(4).replace(/0+$/, '').replace(/\.$/, '')} / 10${validWeights() ? ' ✓' : ' — correggere i pesi per calcolare i voti delle prove svolte'}`;
+        $('weightStatus').className = validWeights() ? '' : 'bad';
+        $('students').innerHTML = '<div class="scroll"><table><tr><th>Studente</th><th>Tipo / versione</th><th>Stato</th><th>Voto</th><th></th></tr>' + prova.students.map(s => `<tr>
+                <td>${esc(s.last + ' ' + s.first)}</td>
+                <td>${esc(s.type)} / ${s.version}</td>
+                <td>${s.presence}${s.presence === 'Svolta' && !hasDirectGrade(s) && s.answers.some(a => a.state === 'non corretto') ? ' · da completare' : ''}</td>
+                <td>${fmt(grade(s))}</td>
+                <td>
+                <button data-edit="${esc(s.id)}">Correggi</button>
+                <button data-remove="${esc(s.id)}">Rimuovi dalla prova</button>
+                <button type="button" data-pdf="${esc(s.id)}" title="Stampa solo questa griglia o salvala come PDF">Salva PDF</button>
+                </td>
+                </tr>`).join('') + '</table></div>';
+        renderStats();
+        if (refreshRecovery) renderRecoveryList();
+      }
+
+      // Applica i filtri e calcola le statistiche sui soli voti definitivi.
+      // Il voto 1 delle prove in bianco è incluso; assenti e correzioni sospese sono esclusi.
+      function gradeDistribution(values) {
+        const n = values.length;
+        if (!n) return { n, mean: null, sigma: null, median: null, bins: Array(10).fill(0) };
+        const mean = values.reduce((a, b) => a + b, 0) / n;
+        // Deviazione descrittiva della popolazione osservata: denominatore N.
+        const sigma = Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / n);
+        const sorted = [...values].sort((a, b) => a - b);
+        const median = (sorted[Math.floor((n - 1) / 2)] + sorted[Math.floor(n / 2)]) / 2;
+        const bins = Array(10).fill(0);
+        values.forEach(v => bins[Math.max(0, Math.min(9, Math.floor(v + 0.5) - 1))]++);
+        return { n, mean, sigma, median, bins };
+      }
+      function distributionChart(d) {
+        if (!d.n) return '<div class="stat-empty">Nessun voto definitivo per i filtri selezionati.<br>Completa una correzione per visualizzare la distribuzione.</div>';
+        const W = 880, H = 350, left = 64, right = 25, top = 34, bottom = 54;
+        const width = W - left - right, height = H - top - bottom;
+        const x = v => left + (v - 0.5) / 10 * width;
+        const gaussian = v => Math.exp(-0.5 * ((v - d.mean) / d.sigma) ** 2) / (d.sigma * Math.sqrt(2 * Math.PI));
+        const showCurve = d.n >= 2 && d.sigma > 1e-10;
+        const peak = showCurve ? gaussian(d.mean) : 0;
+        const maxY = Math.max(...d.bins.map(n => n / d.n), peak) * 1.14;
+        const y = v => top + height * (1 - v / maxY);
+        let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="distTitle distDesc"><title id="distTitle">Distribuzione dei voti e gaussiana di riferimento</title><desc id="distDesc">${d.n} voti. Media ${fmt(d.mean)}, deviazione standard ${fmt(d.sigma)}. Frequenze dettagliate nella tabella sotto il grafico.</desc>`;
+        for (let i = 0; i <= 4; i++) {
+          const v = maxY * i / 4;
+          svg += `<line x1="${left}" x2="${W-right}" y1="${y(v)}" y2="${y(v)}" stroke="#dce7ef"/><text x="${left-10}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#526879">${(100*v).toFixed(0)}%</text>`;
+        }
+        svg += `<text x="${left}" y="17" font-size="11" fill="#526879">Densità di frequenza (% per punto di voto)</text>`;
+        d.bins.forEach((count, i) => {
+          const center = i + 1;
+          svg += `<rect x="${x(center-0.5)+2}" y="${y(count/d.n)}" width="${width/10-4}" height="${y(0)-y(count/d.n)}" rx="4" fill="#73b9c3"><title>Intervallo ${center-0.5}–${center+0.5}: ${count} studenti (${(100*count/d.n).toFixed(1)}%)</title></rect><text x="${x(center)}" y="${H-bottom+23}" text-anchor="middle" font-size="12" fill="#183047">${center}</text>`;
+        });
+        if (showCurve) {
+          const samples = Array.from({length:501}, (_, i) => 0.5 + i/50);
+          samples.push(d.mean); samples.sort((a,b)=>a-b);
+          const path = samples.map((v,i)=>(i?'L':'M')+x(v).toFixed(2)+','+y(gaussian(v)).toFixed(2)).join(' ');
+          svg += `<path d="${path}" fill="none" stroke="#a75032" stroke-width="3"/>`;
+        }
+        svg += `<line x1="${x(6)}" x2="${x(6)}" y1="${top}" y2="${y(0)}" stroke="#24734f" stroke-width="2" stroke-dasharray="5 5"/><text x="${x(6)+6}" y="${top+12}" font-size="11" fill="#24734f">Sufficienza 6</text><text x="${W/2}" y="${H-7}" text-anchor="middle" font-size="12" fill="#526879">Voto</text></svg>`;
+        return '<div class="scroll">'+svg+'</div>' + (!showCurve ? '<p class="stat-note">Gaussiana non tracciabile: servono almeno due voti e una deviazione standard maggiore di zero.</p>' : '');
+      }
+      function complementaryCharts(values) {
+        const n = values.length;
+        if (!n) return '';
+        const bands = [
+          {label:'Inferiore a 4',test:v=>v<4,color:'#b65f53'},
+          {label:'Da 4 a meno di 6',test:v=>v>=4&&v<6,color:'#d39c43'},
+          {label:'Da 6 a meno di 8',test:v=>v>=6&&v<8,color:'#4f9b92'},
+          {label:'Da 8 a 10',test:v=>v>=8,color:'#436d9c'}
+        ];
+        const rows = bands.map(b=>{
+          const count = values.filter(b.test).length, pct=100*count/n;
+          return `<div class="band-row"><div class="band-label"><span>${b.label}</span><strong>${count} · ${pct.toFixed(1).replace('.',',')}%</strong></div><div class="band-track"><div class="band-fill" style="width:${pct}%;background:${b.color}"></div></div></div>`;
+        }).join('');
+        const W=440,H=260,L=48,R=16,T=22,B=40;
+        const x=v=>L+(v-0.5)/10*(W-L-R),y=p=>T+(1-p)*(H-T-B);
+        let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="cumTitle cumDesc"><title id="cumTitle">Distribuzione cumulativa empirica</title><desc id="cumDesc">Percentuale di studenti con voto minore o uguale al valore sull’asse orizzontale. ${n} voti inclusi.</desc>`;
+        for(const pct of [0,0.25,0.5,0.75,1])svg+=`<line x1="${L}" x2="${W-R}" y1="${y(pct)}" y2="${y(pct)}" stroke="#e0e8ee"/><text x="${L-7}" y="${y(pct)+4}" text-anchor="end" fill="#526879" font-size="11">${pct*100}%</text>`;
+        for(let v=1;v<=10;v++)svg+=`<text x="${x(v)}" y="${H-B+20}" text-anchor="middle" fill="#526879" font-size="11">${v}</text>`;
+        const sorted=[...values].sort((a,b)=>a-b),unique=[...new Set(sorted)];
+        let path=`M${x(0.5)},${y(0)}`,previous=0;
+        const table=[];
+        for(const v of unique){const f=sorted.filter(g=>g<=v).length/n;path+=` L${x(v)},${y(previous)} L${x(v)},${y(f)}`;previous=f;table.push(`<tr><td>${fmt(v)}</td><td>${(100*f).toFixed(1).replace('.',',')}%</td></tr>`)}
+        path+=` L${x(10.5)},${y(1)}`;
+        svg+=`<path d="${path}" fill="none" stroke="#436d9c" stroke-width="2.5"/><line x1="${x(6)}" x2="${x(6)}" y1="${T}" y2="${H-B}" stroke="#24734f" stroke-dasharray="4 4"/><text x="${W/2}" y="${H-3}" text-anchor="middle" fill="#526879" font-size="12">Voto</text></svg>`;
+        return `<div class="stat-panels"><div class="stat-panel"><h3>Fasce di voto</h3><p class="stat-note">Numero e percentuale dei voti definitivi.</p>${rows}<p class="stat-note">Fasce descrittive: la soglia di sufficienza resta 6.</p></div><div class="stat-panel"><h3>Distribuzione cumulativa</h3><p class="stat-note">Percentuale con voto minore o uguale a ciascun valore.</p>${svg}<details><summary>Leggi i valori della curva</summary><table><thead><tr><th>Voto ≤</th><th>Percentuale cumulata</th></tr></thead><tbody>${table.join('')}</tbody></table></details></div></div>`;
+      }
+
+      // v6: statistiche per quesito. Le valutazioni incomplete non alterano le medie.
+      function questionStatistics(students) {
+        const eligible = students.filter(s => s.presence === 'Svolta');
+        return prova.weights.map((weight, i) => {
+          const completed = eligible.filter(s => ['corretto', 'non svolto'].includes(s.answers[i]?.state));
+          const points = completed.map(s => questionPoints(s.answers[i], i));
+          const n = points.length;
+          const mean = n ? points.reduce((a, b) => a + b, 0) / n : null;
+          const sigma = n ? Math.sqrt(points.reduce((a, x) => a + (x - mean) ** 2, 0) / n) : null;
+          const missing = eligible.filter(s => s.answers[i]?.state === 'non svolto').length;
+          const pending = eligible.filter(s => s.answers[i]?.state === 'non corretto').length;
+          const success = n && weight > 0 ? 100 * points.filter(x => x >= 0.6 * weight).length / n : null;
+          const indicators = indicatori.map((indicator, j) => {
+            const corrected = eligible.filter(s => s.answers[i]?.state === 'corretto' && !hasManualPoints(s.answers[i]));
+            const values = corrected.map(s => s.answers[i].values[j]);
+            return { ...indicator, n: values.length, mean: values.length ? values.reduce((a, b) => a + b, 0) / values.length : null };
+          });
+          return { index: i + 1, weight, n, mean, sigma, missing, pending, success,
+            percent: mean !== null && weight > 0 ? 100 * mean / weight : null, indicators };
+        });
+      }
+
+      function renderQuestionStatistics(students) {
+        const rows = questionStatistics(students);
+        const number = n => n === null ? '—' : n.toFixed(2).replace('.', ',');
+        const pct = n => n === null ? '—' : number(n) + '%';
+        const tableRows = rows.map(r => `<tr><td>Q${r.index}</td><td>${number(r.weight)}</td><td>${r.n}</td><td>${number(r.mean)}</td><td>${pct(r.percent)}</td><td>${number(r.sigma)}</td><td>${r.missing}</td><td>${r.pending}</td><td>${pct(r.success)}</td></tr>`).join('');
+        const bars = rows.map(r => `<div class="band-row"><div class="band-label"><span>Q${r.index}</span><strong>${pct(r.percent)}</strong></div><div class="band-track"><div class="band-fill" style="width:${Math.max(0, Math.min(100, r.percent ?? 0))}%;background:#006d77"></div></div></div>`).join('');
+        const indicatorRows = rows.map(r => `<tr><td>Q${r.index}</td>${r.indicators.map(a => `<td>${a.n ? number(a.mean) + ' / ' + a.massimo + ' (' + pct(100 * a.mean / a.massimo) + ')' : '—'}</td>`).join('')}</tr>`).join('');
+        return `<div class="stat-panel" style="margin-top:18px"><h3>Statistiche per singolo esercizio</h3>
+          <p class="stat-note">Solo prove svolte; i quesiti corretti e non svolti entrano nei calcoli (non svolto = 0). I quesiti non ancora corretti sono esclusi. Le correzioni manuali valgono per il punteggio complessivo del quesito. Deviazione standard descrittiva con denominatore N.</p>
+          <div class="scroll"><table><thead><tr><th>Esercizio</th><th>Peso</th><th>Valutati</th><th>Media punti</th><th>Media %</th><th>Dev. std.</th><th>Non svolti</th><th>Da correggere</th><th>≥ 60%</th></tr></thead><tbody>${tableRows}</tbody></table></div>
+          <h3 style="margin-top:20px">Riuscita media per esercizio</h3>${bars}
+          <details><summary>Dettaglio degli indicatori A, B, C, D</summary>
+            <p class="stat-note">Medie degli indicatori soltanto per quesiti corretti con punteggio automatico: i punteggi manuali sostituiscono il calcolo degli indicatori e non sono qui attribuiti artificialmente ad A/B/C/D. I non svolti sono esclusi da questo dettaglio.</p>
+            <div class="scroll"><table><thead><tr><th>Esercizio</th>${indicatori.map(a => `<th>${esc(a.codice)} (${esc(a.descrizione)})</th>`).join('')}</tr></thead><tbody>${indicatorRows}</tbody></table></div>
+          </details>
+          <p class="stat-note">Per esercizi di peso zero, le percentuali non sono definite. Tutte le statistiche rispettano i filtri Tipo e Versione selezionati.</p>
+        </div>`;
+      }
+
+      // BES è il filtro per le prove personalizzate: la versione effettiva non viene alterata.
+      // A–E continuano a filtrare per lettera, anche per gli eventuali compiti personalizzati.
+      function matchesVersion(s, filter) {
+        if (!filter) return true;
+        if (filter === 'BES') return s.type === 'Personalizzata';
+        return s.version === filter;
+      }
+      function renderStats() {
+        const type = $('filterType').value, version = $('filterVersion').value;
+        const ss = prova.students.filter(s => (!type || s.type === type) && matchesVersion(s, version));
+        const gs = ss.map(grade).filter(g => g !== null), d = gradeDistribution(gs), pass = gs.filter(g => g >= 6).length;
+        const card = (label, value, note) => `<div class="stat-card"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`;
+        $('stats').innerHTML = `<div class="stat-cards">${card('Voti valutati',d.n,'Su '+ss.length+' studenti selezionati')}${card('Media',fmt(d.mean),'Mediana '+fmt(d.median))}${card('Deviazione standard',fmt(d.sigma),'σ descrittiva · denominatore N')}${card('Sufficienze',d.n?(100*pass/d.n).toFixed(1).replace('.',',')+'%':'—',pass+' su '+d.n+' voti ≥ 6')}${card('Intervallo',d.n?fmt(Math.min(...gs))+' – '+fmt(Math.max(...gs)):'—','Minimo e massimo')}</div>
+          <div class="stat-chart"><h3>Distribuzione dei voti</h3><p class="stat-note">Istogramma osservato e gaussiana di riferimento N(μ, σ²)</p>
+          <div class="stat-legend"><span><i class="stat-dot" style="background:#73b9c3"></i>Voti osservati</span><span><i class="stat-dot" style="background:#a75032"></i>Gaussiana</span><span><i class="stat-dot" style="background:#24734f"></i>Soglia di sufficienza</span></div>
+          ${distributionChart(d)}
+          <p class="stat-note">La curva usa media e deviazione standard dei voti selezionati: è un riferimento descrittivo, non una verifica di normalità. I voti sono discreti e limitati tra 1 e 10; la gaussiana non è troncata né rinormalizzata e qui è mostrata solo nell’intervallo del grafico. Le barre hanno ampiezza 1, centrate sui voti interi (intervalli [k−0,5; k+0,5)). Il voto effettivo, non la barra, determina la sufficienza.</p>
+          <details><summary>Frequenze per intervallo</summary><table><thead><tr><th>Intervallo</th><th>Studenti</th><th>Percentuale</th></tr></thead><tbody>${d.bins.map((n,i)=>`<tr><td>[${(i+0.5).toFixed(1).replace('.',',')}; ${(i+1.5).toFixed(1).replace('.',',')})</td><td>${n}</td><td>${d.n?(100*n/d.n).toFixed(1).replace('.',',')+'%':'—'}</td></tr>`).join('')}</tbody></table></details></div>
+          ${complementaryCharts(gs)}
+          ${renderQuestionStatistics(ss)}
+          <p class="stat-note">Esclusi dai voti: ${ss.filter(s=>s.presence==='Assente').length} assenti e ${ss.filter(s=>s.presence!=='Assente'&&grade(s)===null).length} presenti senza voto definitivo. Incluse: ${ss.filter(s=>s.presence==='In bianco').length} prove in bianco (voto 1). Tutti gli indicatori seguono i filtri Tipo e Versione.</p>`;
+      }
+
+      // Costruisce la griglia dello studente selezionato.
+      // Intestazioni, massimi e nomi accessibili provengono tutti dall’array indicatori.
+      // Gli input sono attivi solo per una prova svolta e un quesito nello stato «corretto».
+      function renderEditor() {
+        let s = prova.students.find(s => s.id === studenteSelezionato);
+        if (!s) {
+          $('editor').innerHTML = '<p>Seleziona «Correggi» per aprire la griglia di uno studente.</p>';
+          return;
+        }
+        const studentIndex = prova.students.findIndex(student => student.id === s.id);
+        $('editor').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">Correzione · ${esc(s.last + ' ' + s.first)} <span><button type="button" data-navigate="-1" style="font-size:12px;padding:5px 8px" ${studentIndex === 0 ? 'disabled' : ''}>← Precedente</button><button type="button" data-navigate="1" style="font-size:12px;padding:5px 8px" ${studentIndex === prova.students.length - 1 ? 'disabled' : ''}>Successivo →</button></span></h2>
+                <small>ID: ${esc(s.id)}</small><p class="muted" style="font-size:13px">Punti calcolati automaticamente dagli indicatori. Inserisci un valore per sostituire il calcolo del singolo quesito (da 0 al suo peso); «Auto» o il campo vuoto ripristinano il calcolo. Il valore manuale segna il quesito come corretto e resta attivo anche modificando A/B/C/D.</p>
+                <div>
+                <label>Nome<input data-person="first" value="${esc(s.first)}">
+                </label>
+                <label>Cognome<input data-person="last" value="${esc(s.last)}">
+                </label>
+                <label>Versione<select data-person="version">${options(versioni, s.version)}</select>
+                </label>
+                <label>Tipo prova<select data-person="type">${options(tipiProva, s.type)}</select>
+                </label>
+                <label>Presenza / prova<select data-person="presence">${options(['Svolta', 'In bianco', 'Assente'], s.presence)}</select>
+                </label>
+                </div>
+                <div class="scroll">
+                <table>
+                <tr>
+                <th>Quesito / peso</th>
+                <th>Stato</th>${indicatori.map(indicatore => `<th scope="col">${esc(indicatore.codice)} (${esc(indicatore.descrizione)})<br><small>Massimo: ${indicatore.massimo}</small></th>`).join('')}<th>Punti</th>
+                </tr>${s.answers.map((a, i) => `<tr><td>Q${i + 1} · ${prova.weights[i]}</td><td><select data-state="${i}" ${s.presence !== 'Svolta' ? 'disabled' : ''}>${options(statiQuesito, a.state)}</select></td>${a.values.map((v, j) => `<td>
+                <input aria-label="Quesito ${i + 1}, ${esc(indicatori[j].codice)} (${esc(indicatori[j].descrizione)}), massimo ${indicatori[j].massimo}" type="number" min="0" max="${indicatori[j].massimo}" step="any" value="${v}" data-q="${i}" data-j="${j}" ${a.state !== 'corretto' || s.presence !== 'Svolta' ? 'disabled' : ''}>
+                </td>`).join('')}<td><input aria-label="Punti quesito ${i + 1}" type="number" min="0" max="${prova.weights[i]}" step="any" data-points="${i}" value="${a.state === 'non corretto' ? '' : hasManualPoints(a) ? a.manualPoints : questionPoints(a, i).toFixed(2)}" placeholder="—" ${s.presence !== 'Svolta' ? 'disabled' : ''}><br><small>${hasManualPoints(a) ? 'Manuale' : 'Automatico'} · max ${prova.weights[i]}</small> <button type="button" data-auto="${i}" style="font-size:12px;padding:3px 6px" ${!hasManualPoints(a) || s.presence !== 'Svolta' ? 'disabled' : ''}>Auto</button>${hasManualPoints(a) && a.manualPoints > prova.weights[i] ? '<br><small class="bad">Supera il peso: correggere i punti</small>' : ''}</td></tr>`).join('')}</table>
+                </div>
+                <p style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">Voto finale: <span class="grade">${fmt(grade(s))}</span>
+                ${s.type === 'Personalizzata' ? `<label style="display:inline-flex;align-items:center;gap:8px">Voto diretto (1–10)
+                  <input type="number" data-direct-grade="1" min="1" max="10" step="0.1" placeholder="Inserisci voto" value="${hasDirectGrade(s) ? s.directGrade : ''}" ${s.presence !== 'Svolta' ? 'disabled' : ''} aria-label="Voto finale diretto per prova personalizzata"></label>
+                  <small>Il voto diretto sostituisce il calcolo. Svuota il campo per tornare al calcolo automatico.</small>` : ''}
+                ${s.presence === 'Assente' ? 'Assente, escluso dalle statistiche' : grade(s) === null ? 'In attesa di correzione completa e pesi validi' : grade(s) >= 6 ? 'Sufficiente' : 'Insufficiente'}</p>`;
+      }
+      function validExamDate(value) {
+        if (!/^\d{6}$/.test(value)) return false;
+        const day = Number(value.slice(0, 2)), month = Number(value.slice(2, 4)), year = 2000 + Number(value.slice(4));
+        const date = new Date(year, month - 1, day);
+        return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+      }
+      $('date').onchange = () => {
+        const value = $('date').value.trim();
+        const valid = value === '' || validExamDate(value);
+        $('date').setCustomValidity(valid ? '' : 'Inserisci una data valida in formato GGMMAA, ad esempio 281026.');
+        if (!valid) { $('date').reportValidity(); return; }
+        prova.date = value;
+        persist();
+      };
+      const safeFilePart = value => value.trim().replace(/[<>:"/\\|?*\x00-\x1f]/g, '-').replace(/[. ]+$/g, '');
+      for (const k of ['title', 'year', 'classroom']) $(k).onchange = () => {
+        prova[k] = $(k).value.trim();
+        prova.students.forEach(upsert);
+        persist();
+        renderRegistry();
+        renderRecovery();
+      };
+
+      // Controlla i pesi prima di salvare e ricalcolare i risultati.
+      $('weights').onchange = e => {
+        let i = e.target.dataset.weight;
+        if (i === undefined) return;
+        const v = Number(e.target.value);
+        if (e.target.value === '' || !Number.isFinite(v) || v < 0 || v > 10) {
+          say('Il peso deve essere compreso tra 0 e 10.');
+          render();
+          return;
+        }
+        prova.weights[i] = v;
+        persist();
+        renderResults();
+        renderEditor();
+      };
+
+      // Ridimensiona quesiti e risposte insieme; chiede conferma prima di eliminare valutazioni.
+      $('resize').onclick = () => {
+        let n = Number($('count').value);
+        if (!Number.isInteger(n) || n < 1 || n > 100) return say('Numero di quesiti ammesso: da 1 a 100.');
+        if (n < prova.weights.length && !confirm('Eliminare i quesiti finali e le relative valutazioni?')) return;
+        while (prova.weights.length < n) prova.weights.push(0);
+        prova.weights.length = n;
+        prova.students.forEach(s => {
+          while (s.answers.length < n) s.answers.push(answer());
+          s.answers.length = n;
+        });
+        persist();
+        render();
+      };
+
+      // Distribuisce uniformemente il totale di 10 punti tra i quesiti.
+      $('equal').onclick = () => {
+        prova.weights = prova.weights.map(() => 10 / prova.weights.length);
+        persist();
+        render();
+      };
+
+      // Inserisce uno studente senza duplicare il suo ID nella stessa prova.
+      function addStudent(r) {
+        if (prova.students.some(s => s.id === r.id)) return say('Studente già presente nella prova.');
+        const s = {
+          id: r.id,
+          first: r.first,
+          last: r.last,
+          version: 'A',
+          type: 'Ordinario',
+          presence: 'Svolta',
+          answers: prova.weights.map(answer)
+        };
+        prova.students.push(s);
+        upsert(s);
+        studenteSelezionato = s.id;
+        persist();
+        render();
+      }
+
+      // Inserimento manuale e riutilizzo degli studenti già presenti nell’anagrafica.
+      $('add').onclick = () => {
+        let first = $('first').value.trim(),
+          last = $('last').value.trim();
+        if (!first || !last || !prova.year || !prova.classroom) return say('Inserisci nome, cognome, classe e anno.');
+        addStudent({
+          id: uid(),
+          first,
+          last
+        });
+        $('first').value = '';
+        $('last').value = '';
+      };
+      $('reuse').onclick = () => {
+        const r = anagrafica.students.find(r => r.id === $('registrySelect').value);
+        if (r) addStudent(r);
+      };
+
+      let studentSortAscending = false;
+      $('sortStudents').onclick = () => {
+        studentSortAscending = !studentSortAscending;
+        const direction = studentSortAscending ? 1 : -1;
+        const collator = new Intl.Collator('it', { sensitivity: 'base', numeric: true });
+        prova.students.sort((a, b) => direction * (collator.compare(a.last.trim(), b.last.trim()) || collator.compare(a.first.trim(), b.first.trim())));
+        $('sortStudents').textContent = 'Cognome ' + (studentSortAscending ? 'A–Z ↑' : 'Z–A ↓');
+        $('sortStudents').title = 'Clicca per ordinare ' + (studentSortAscending ? 'dalla Z alla A' : 'dalla A alla Z');
+        persist();
+        renderResults();
+        renderEditor();
+      };
+
+      function studentPrintMarkup(student) {
+        const applicable = student.presence === 'Svolta';
+        const score = grade(student);
+        const number = value => String(value).replace('.', ',');
+        const rows = student.answers.map((a, i) => `<tr>
+          <td>${i + 1}</td><td>${number(prova.weights[i])}</td>
+          <td>${applicable ? esc(a.state) : 'Non applicabile'}</td>
+          ${a.values.map(v => `<td>${applicable && a.state === 'corretto' ? number(v) : '—'}</td>`).join('')}
+          <td>${!applicable || a.state === 'non corretto' ? '—' : questionPoints(a, i).toFixed(2).replace('.', ',')}</td>
+          <td>${!applicable || a.state === 'non corretto' ? '—' : hasManualPoints(a) ? 'Manuale' : 'Automatico'}</td>
+        </tr>`).join('');
+        return `<h1>Griglia di correzione</h1><h2>${esc(prova.title)}</h2>
+          <p><strong>${esc(student.last + ' ' + student.first)}</strong><br>
+          ${prova.date ? 'Data: ' + esc(prova.date) + ' · ' : ''}Classe: ${esc(prova.classroom)} · Anno scolastico: ${esc(prova.year)}<br>
+          Tipo: ${esc(student.type)} · Versione: ${esc(student.version)} · Prova: ${esc(student.presence)}</p>
+          <table><thead><tr><th>Quesito</th><th>Peso</th><th>Stato</th>
+          ${indicatori.map(a => `<th>${esc(a.codice)}<br>max ${a.massimo}</th>`).join('')}
+          <th>Punti</th><th>Attribuzione</th></tr></thead><tbody>${rows}</tbody></table>
+          <p>${indicatori.map(a => `<strong>${esc(a.codice)}</strong>: ${esc(a.descrizione)}`).join(' · ')}</p>
+          ${hasDirectGrade(student) ? '<p><strong>Valutazione personalizzata: voto finale inserito direttamente, indipendente dai punteggi dei quesiti.</strong></p>' : ''}
+          <h2>Voto finale: ${score === null ? '—' : fmt(score) + ' / 10'}</h2>
+          <p>${student.presence === 'Assente' ? 'Assente: nessun voto.' : score === null ? 'Voto non definitivo: completare la correzione e verificare pesi e punti manuali.' : student.presence === 'In bianco' ? 'Prova in bianco.' : score >= 6 ? 'Sufficiente.' : 'Insufficiente.'}</p>
+          <p class="print-note">${hasDirectGrade(student) ? 'Il voto diretto prevale su tutti i calcoli dei quesiti. ' : ''}Punti automatici = peso × (A+B+C+D)/10. I punti manuali sostituiscono il calcolo del singolo quesito, anche se gli indicatori riportano valori diversi. Per una prova svolta: voto minimo 2, arrotondamento al decimo; sufficienza 6. I punti in tabella sono visualizzati a due decimali; il voto usa i valori non arrotondati.</p>`;
+      }
+      function exportStudentPdf(id) {
+        const student = prova.students.find(s => s.id === id);
+        if (!student) return;
+        let sheet = $('studentPrintSheet');
+        if (!sheet) {
+          sheet = document.createElement('article');
+          sheet.id = 'studentPrintSheet';
+          document.body.appendChild(sheet);
+        }
+        sheet.innerHTML = studentPrintMarkup(student);
+        const originalTitle = document.title;
+        const cleanup = () => {
+          document.body.classList.remove('printing-student');
+          document.title = originalTitle;
+          sheet.innerHTML = '';
+          window.removeEventListener('afterprint', cleanup);
+        };
+        document.title = 'Griglia - ' + student.last + ' ' + student.first + ' - ' + prova.classroom;
+        document.body.classList.add('printing-student');
+        window.addEventListener('afterprint', cleanup);
+        try { window.print(); } catch (error) { cleanup(); say('Stampa non disponibile in questo browser. Apri il file in un browser con supporto alla stampa.'); }
+      }
+
+      // Gestisce i pulsanti della tabella mediante un unico ascoltatore di eventi.
+      $('students').onclick = e => {
+        if (e.target.dataset.pdf) exportStudentPdf(e.target.dataset.pdf);
+        if (e.target.dataset.edit) {
+          studenteSelezionato = e.target.dataset.edit;
+          renderEditor();
+        }
+        if (e.target.dataset.remove && confirm('Rimuovere lo studente e la sua correzione da questa prova? L’anagrafica resta disponibile.')) {
+          prova.students = prova.students.filter(s => s.id !== e.target.dataset.remove);
+          persist();
+          render();
+        }
+      };
+
+      // Evita che il cambio di focus ricrei il pulsante prima del clic.
+      $('editor').onmousedown = e => {
+        if (e.target.closest('button[data-navigate], button[data-auto]')) e.preventDefault();
+      };
+      $('editor').onclick = e => {
+        const auto = e.target.closest('button[data-auto]');
+        if (auto && !auto.disabled) {
+          const i = Number(auto.dataset.auto);
+          if ($('editor').contains(document.activeElement)) document.activeElement.blur();
+          const student = prova.students.find(s => s.id === studenteSelezionato);
+          if (!student) return;
+          delete student.answers[i].manualPoints;
+          persist(); renderResults(); renderEditor();
+          return;
+        }
+        const button = e.target.closest('button[data-navigate]');
+        if (!button || button.disabled) return;
+        const direction = Number(button.dataset.navigate);
+        // Completa il salvataggio del campo eventualmente ancora attivo.
+        if ($('editor').contains(document.activeElement)) document.activeElement.blur();
+        const index = prova.students.findIndex(s => s.id === studenteSelezionato);
+        const next = prova.students[index + direction];
+        if (index < 0 || !next) return;
+        studenteSelezionato = next.id;
+        renderEditor();
+      };
+
+      // Convalida nomi e punteggi modificati nella griglia prima del salvataggio.
+      // Il cambio di stato conserva i valori: «non svolto» contribuisce comunque con zero.
+      $('editor').onchange = e => {
+        let s = prova.students.find(s => s.id === studenteSelezionato),
+          t = e.target;
+        if (!s) return;
+        if (t.dataset.directGrade !== undefined) {
+          if (t.value.trim() === '') {
+            delete s.directGrade;
+          } else {
+            const v = Number(t.value);
+            if (!Number.isFinite(v) || v < 1 || v > 10 || Math.abs(v * 10 - Math.round(v * 10)) > 1e-8) {
+              say('Il voto diretto deve essere compreso tra 1 e 10, con al massimo un decimale.');
+              renderEditor(); return;
+            }
+            if (s.type !== 'Personalizzata' || s.presence !== 'Svolta') {
+              say('Il voto diretto è ammesso solo per una prova personalizzata svolta.');
+              renderEditor(); return;
+            }
+            s.directGrade = v;
+          }
+        }
+        if (t.dataset.person) {
+          if (['first', 'last'].includes(t.dataset.person) && !t.value.trim()) {
+            say('Nome e cognome non possono essere vuoti.');
+            renderEditor();
+            return;
+          }
+          s[t.dataset.person] = t.value.trim();
+          if (t.dataset.person === 'type' && s.type !== 'Personalizzata') delete s.directGrade;
+          upsert(s);
+        }
+        if (t.dataset.state !== undefined) {
+          s.answers[t.dataset.state].state = t.value;
+          if (t.value !== 'corretto') delete s.answers[t.dataset.state].manualPoints;
+        }
+        if (t.dataset.points !== undefined) {
+          const i = Number(t.dataset.points), v = Number(t.value);
+          if (t.value === '') delete s.answers[i].manualPoints;
+          else {
+            if (!Number.isFinite(v) || v < 0 || v > prova.weights[i]) {
+              say('I punti manuali devono essere compresi tra 0 e il peso del quesito.');
+              renderEditor(); return;
+            }
+            s.answers[i].manualPoints = v;
+            s.answers[i].state = 'corretto';
+          }
+        }
+        if (t.dataset.q !== undefined) {
+          const v = Number(t.value),
+            j = Number(t.dataset.j);
+          if (t.value === '' || !Number.isFinite(v) || v < 0 || v > indicatori[j].massimo) {
+            say('Valore fuori dai limiti dell’indicatore.');
+            renderEditor();
+            return;
+          }
+          s.answers[t.dataset.q].values[j] = v;
+        }
+        persist();
+        renderResults(false);
+        renderRegistry();
+        renderRecovery();
+        renderEditor();
+      };
+
+      // I filtri cambiano solo le statistiche mostrate, senza modificare la prova.
+      $('filterType').onchange = $('filterVersion').onchange = renderStats;
+
+      // Esporta un JSON leggibile senza collegamenti a servizi esterni.
+      function download(obj, name) {
+        const u = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], {
+            type: 'application/json'
+          })),
+          a = document.createElement('a');
+        a.href = u;
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 1000);
+      }
+      $('save').onclick = () => {
+        const date = $('date').value.trim();
+        if (!validExamDate(date)) {
+          say('Inserisci una data valida in formato GGMMAA prima di esportare la prova.');
+          $('date').focus(); return;
+        }
+        if (!safeFilePart(prova.title) || !safeFilePart(prova.classroom)) {
+          say('Inserisci titolo e classe prima di esportare la prova.'); return;
+        }
+        prova.date = date;
+        persist();
+        download(prova, safeFilePart(prova.title) + '_' + prova.date + '_' + safeFilePart(prova.classroom) + '.json');
+        say('Prova esportata, comprese le correzioni incomplete.');
+      };
+      $('saveRegistry').onclick = () => {
+        if (!anagrafica.students.length) return say('L’anagrafica è vuota: non ci sono studenti da esportare.');
+        const now = new Date();
+        const timestamp = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('');
+        download(anagrafica, 'Anagrafica_STEM_' + timestamp + '.json');
+        say('Anagrafica esportata: tutte le classi e gli anni scolastici registrati.');
+      };
+      // Validazione dei JSON: verifica struttura, identificativi, stati e limiti numerici.
+      function assert(c) {
+        if (!c) throw Error('Formato JSON non valido o dati fuori dai limiti.');
+      }
+      function person(s) {
+        assert(s && typeof s.id === 'string' && s.id.length > 0 && typeof s.first === 'string' && s.first.trim() && typeof s.last === 'string' && s.last.trim());
+      }
+
+      // Controlla l’anagrafica e impedisce ID duplicati nel file importato.
+      function validateRegistry(r) {
+        assert(r?.schema === 'matematica-anagrafica-v1' && Array.isArray(r.students));
+        const ids = new Set();
+        for (const s of r.students) {
+          person(s);
+          assert(!ids.has(s.id));
+          ids.add(s.id);
+          assert(s.classes && typeof s.classes === 'object' && !Array.isArray(s.classes) && Object.values(s.classes).every(c => typeof c === 'string'));
+        }
+        return r;
+      }
+
+      // Controlla la prova e la corrispondenza tra numero di quesiti e risposte.
+      function validate(p) {
+        assert(p?.schema === 'matematica-prova-v1' && typeof p.id === 'string');
+        if (p.date === undefined) p.date = '';
+        assert(typeof p.date === 'string' && (p.date === '' || validExamDate(p.date)));
+        for (const k of ['title', 'year', 'classroom']) assert(typeof p[k] === 'string');
+        assert(Array.isArray(p.weights) && p.weights.length > 0 && p.weights.length <= 100 && p.weights.every(w => Number.isFinite(w) && w >= 0 && w <= 10));
+        assert(Array.isArray(p.students));
+        const ids = new Set();
+        for (const s of p.students) {
+          person(s);
+          assert(!ids.has(s.id));
+          ids.add(s.id);
+          if (s.type === 'Personalizzato') s.type = 'Personalizzata';
+          assert(versioni.includes(s.version) && tipiProva.includes(s.type) && ['Assente', 'In bianco', 'Svolta'].includes(s.presence));
+          assert(s.directGrade === undefined || (s.type === 'Personalizzata' && Number.isFinite(s.directGrade) && s.directGrade >= 1 && s.directGrade <= 10 && Math.abs(s.directGrade * 10 - Math.round(s.directGrade * 10)) < 1e-8));
+          assert(Array.isArray(s.answers) && s.answers.length === p.weights.length);
+          for (const a of s.answers) assert((!hasManualPoints(a) || (Number.isFinite(a.manualPoints) && a.manualPoints >= 0 && a.manualPoints <= 10 && a.state === 'corretto')) && statiQuesito.includes(a.state) && Array.isArray(a.values) && a.values.length === indicatori.length && a.values.every((v, j) => Number.isFinite(v) && v >= 0 && v <= indicatori[j].massimo));
+        }
+        return p;
+      }
+
+      // Unico ingresso: riconosce il formato prima di modificare i dati.
+      $('import').onchange = async e => {
+        try {
+          const f = e.target.files[0];
+          if (!f) return;
+          const data = JSON.parse(await f.text());
+          if (data?.schema === 'matematica-prova-v1') {
+            const next = validate(data);
+            if (!confirm('Sostituire la prova corrente con quella importata? Esporta prima il lavoro da conservare.')) return;
+            prova = next;
+            prova.students.forEach(upsert);
+            studenteSelezionato = null;
+            persist(); render();
+            say('Prova importata, comprese le correzioni.');
+          } else {
+            const r = validateRegistry(data);
+            for (const s of r.students) {
+              const old = anagrafica.students.find(x => x.id === s.id);
+              if (old) {
+                old.first = s.first;
+                old.last = s.last;
+                old.classes = { ...old.classes, ...s.classes };
+              } else anagrafica.students.push(s);
+            }
+            persist(); renderRegistry(); renderRecovery();
+            say('Anagrafica unita per ID; i dati importati prevalgono per lo stesso ID e anno.');
+          }
+        } catch (err) { say(err.message); }
+        finally { e.target.value = ''; }
+      };
+
+      // Riporta anche i controlli transitori (filtri, input non confermati e ordinamento)
+      // alla stessa condizione del primo avvio, senza toccare alcun JSON esterno.
+      function resetControls() {
+        studenteSelezionato = null;
+        for (const id of ['first', 'last', 'filterType', 'filterVersion', 'registrySelect', 'import', 'recoveryYear', 'recoveryClass']) $(id).value = '';
+        $('date').setCustomValidity('');
+        studentSortAscending = false;
+        $('sortStudents').textContent = 'Ordina per cognome ↑';
+        $('sortStudents').title = 'Ordina per cognome dalla A alla Z';
+        $('classRecovery').open = true;
+        const sheet = $('studentPrintSheet');
+        if (sheet) sheet.innerHTML = '';
+      }
+
+      // Crea una nuova prova mantenendo disponibile l’anagrafica.
+      $('new').onclick = () => {
+        if (!confirm('Creare una nuova prova? La prova corrente e le sue correzioni saranno azzerate, ma l’anagrafica resterà disponibile. Esporta prima la prova se vuoi conservarla.')) return;
+        prova = fresh();
+        resetControls();
+        const saved = persist();
+        render();
+        if (saved) say('Nuova prova pronta. Anagrafica conservata.');
+      };
+
+      // Ripristino totale: cancella esclusivamente i due record locali di questa applicazione.
+      $('clearAll').onclick = () => {
+        if (!confirm('RIPULISCI TUTTO: eliminare la prova corrente, le correzioni e l’intera anagrafica locale (tutte le classi e gli anni)? Esporta prima i JSON da conservare. I file già esportati non saranno cancellati.')) return;
+        prova = fresh();
+        anagrafica = freshRegistry();
+        resetControls();
+        let cleared = true;
+        for (const key of Object.values(storageKeys)) {
+          try {
+            localStorage.removeItem(key);
+          } catch (e) {
+            cleared = false;
+          }
+        }
+        render();
+        say(cleared ? 'Ripristino completato. Prova e anagrafica azzerate; JSON esportati intatti.' :
+          'Interfaccia azzerata, ma non è stato possibile confermare la cancellazione dell’archivio locale del browser.');
+      };
+
+      // Avvio: ripristina separatamente i due record. Un record non valido
+      // non impedisce il recupero dell’altro.
+      let restoreError = false;
+      for (const [key, apply] of [
+        [storageKeys.anagrafica, data => { anagrafica = validateRegistry(data); }],
+        [storageKeys.prova, data => { prova = validate(data); }]
+      ]) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) apply(JSON.parse(raw));
+        } catch (e) {
+          restoreError = true;
+        }
+      }
+      render();
+      if (restoreError) say('Parte dell’archivio locale non è disponibile o non è valida. Puoi importare un JSON salvato.');
+    </script>
+  </body>
+</html>
